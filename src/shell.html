@@ -284,6 +284,56 @@
   .lock{position:fixed;inset:0;background:var(--sky);z-index:200;display:none;align-items:center;justify-content:center;text-align:center;padding:30px}
   .lock.on{display:flex}
   .lock h2{font-family:var(--serif);font-size:44px;color:var(--navy);font-weight:500}
+  .act.super{color:#D9A520;font-size:24px}
+  .act.super:hover{background:#FFF7E0}
+  .stamp.super{left:50%;transform:translateX(-50%) rotate(-6deg);color:#C9941A;border-color:#E3B341;top:110px;white-space:nowrap}
+  .super-note{text-align:center;font-size:13.5px;color:var(--muted);margin-top:10px}
+  .super-note b{color:var(--navy)}
+  .superbtn{margin-top:12px;border:1px solid #E8D29A;background:#FFFBEF;color:#9A7414;border-radius:999px;padding:6px 13px;font:500 12px var(--sans);letter-spacing:.5px;cursor:pointer}
+  .superbtn:hover{background:#FFF3D1}
+  .superbtn.on{background:#F2C14E;border-color:#E3B341;color:#4A3500}
+  .wk .superbtn{display:inline-block}
+  .super-modal{text-align:center;max-width:420px}
+  .super-modal .super-star{width:60px;height:60px;margin:0 auto 8px;border-radius:50%;background:#FFF3D1;color:#D9A520;font-size:32px;display:grid;place-items:center}
+  .super-modal h3{font-family:var(--serif);font-size:26px;color:var(--navy);font-weight:600;margin:0 0 8px}
+  .super-modal h3 em{color:var(--tide)}
+  .super-modal p{color:var(--muted);font-size:15px;line-height:1.5}
+  .super-modal .tbtns{display:flex;gap:10px;justify-content:center;margin-top:18px}
+  .toppicks .tp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+  .tp{display:flex;align-items:center;gap:10px;border:1px dashed var(--line);border-radius:14px;padding:10px 12px}
+  .tp.on{border-style:solid;border-color:#E8D29A;background:#FFFBEF}
+  .tp .ico{font-size:20px}
+  .tp div{flex:1;min-width:0}
+  .tp small{display:block;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--tide);font-weight:600}
+  .tp b{display:block;font-weight:500;color:var(--navy);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tp:not(.on) b{color:var(--muted);font-weight:400}
+  .tp-bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .tp-b h5{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--tide);margin:0 0 6px}
+  .pl-act{display:flex;gap:4px;align-items:center}
+  .x.star{color:#D9A520;font-size:16px}
+  @media (max-width:760px){ .toppicks .tp-grid,.tp-bgrid{grid-template-columns:1fr} }
+  .sugform .field{margin-bottom:14px}
+  .sugform label{display:block;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--deep);font-weight:600;margin-bottom:6px}
+  .sugform label small{text-transform:none;letter-spacing:0;color:var(--muted);font-weight:400}
+  .sugform input,.sugform select,.sugform textarea{width:100%;box-sizing:border-box;border:1px solid var(--sea);border-radius:12px;padding:10px 12px;font:15px var(--sans);color:var(--ink);background:#fff}
+  .sugform .row2{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+  @media (max-width:600px){ .sugform .row2{grid-template-columns:1fr} }
+  .kchips{display:flex;flex-wrap:wrap;gap:8px}
+  .kchip{position:relative}
+  .kchip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+  .tp-b .picklist b,.picklist b{white-space:nowrap}
+  .kchip span{display:inline-block;border:1px solid var(--sea);border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer;background:#fff}
+  .kchip input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+  .kchip input:focus-visible+span{outline:2px solid var(--tide);outline-offset:2px}
+  .sug-h{font-family:var(--serif);font-size:28px;color:var(--navy);font-weight:600;margin:34px 0 12px}
+  .sug{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+  .sug-ico{font-size:24px;width:44px;height:44px;border-radius:50%;background:var(--sky);display:grid;place-items:center;flex:none}
+  .sug-body{flex:1;min-width:0}
+  .sug-k{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--tide);font-weight:600}
+  .sug h4{font-family:var(--serif);font-size:21px;color:var(--navy);margin:2px 0 4px;font-weight:600}
+  .sug h4 a{color:inherit}
+  .sug p{color:var(--ink);font-size:14.5px;margin:0 0 4px}
+  .sug-by{font-size:12.5px;color:var(--muted)}
   .tour{position:fixed;inset:0;z-index:160;display:none}
   .tour.on{display:block}
   .tour.dim{background:rgba(28,58,85,.55)}
@@ -413,12 +463,36 @@
       <div class="actions">
         <div class="act-wrap"><button class="act small" id="btn-back" title="Go back (Backspace)">↺</button><div class="act-label">Back</div></div>
         <div class="act-wrap"><button class="act no" id="btn-no" title="Not for me (←)">✕</button><div class="act-label">Pass</div></div>
+        <div class="act-wrap"><button class="act super" id="btn-super" title="Super like: your #1 pick">★</button><div class="act-label">Super</div></div>
         <div class="act-wrap"><button class="act yes" id="btn-yes" title="Love it (→)">♥</button><div class="act-label">Love</div></div>
       </div>
+      <div class="super-note" id="super-note"></div>
       <div class="keyhint">Swipe the card or tap ✕ / ♥. Tap the card itself to open its website and menu. Keyboard: ← → to vote, Backspace to go back, Enter to open.</div>
       <div class="mini-tally" id="mini-tally"></div>
     </div>
   </div>
+</div>
+
+<!-- SUGGEST -->
+<div class="view" id="view-suggest">
+  <section style="padding-top:50px">
+    <div class="wrap">
+      <div class="sec-head"><h2>Make a <em>suggestion</em></h2><p>Know a restaurant, activity, shop or stay that isn’t on the cards? Add it here for Bianca and the girls. No account needed.</p><div class="rule"></div></div>
+      <div class="panel sugform">
+        <div class="field"><label>What kind of suggestion?</label><div class="kchips" id="sugKinds"></div></div>
+        <div class="row2">
+          <div class="field"><label for="sugTitle">Name of the place or idea</label><input id="sugTitle" maxlength="90" placeholder="e.g. The Juice Bar, Nantucket"></div>
+          <div class="field"><label for="sugDest">Where?</label><select id="sugDest"></select></div>
+        </div>
+        <div class="field"><label for="sugLink">Website or link <small>(optional)</small></label><input id="sugLink" maxlength="300" placeholder="https://…" inputmode="url"></div>
+        <div class="field"><label for="sugNote">Why you love it <small>(optional)</small></label><textarea id="sugNote" maxlength="400" rows="3" placeholder="Best ice cream on the island, perfect after dinner!"></textarea></div>
+        <div class="field" id="sug-name-row"><label for="sugName">Your name</label><input id="sugName" maxlength="40" placeholder="First name"></div>
+        <button class="pill solid" id="sugGo">Add suggestion 💡</button>
+      </div>
+      <h3 class="sug-h">Everyone’s suggestions</h3>
+      <div id="sugList"></div>
+    </div>
+  </section>
 </div>
 
 <!-- MY PICKS -->
@@ -481,6 +555,10 @@
   </div>
 </div>
 <div class="toast" id="toast"></div>
+<div class="modal-bg" id="superModal" role="dialog" aria-modal="true"><div class="modal super-modal">
+  <div class="super-star">★</div><h3 id="superTitle"></h3><p id="superText"></p>
+  <div class="tbtns"><button class="pill" id="superNo">Cancel</button><button class="pill solid" id="superYes">Yes, super like ⭐</button></div>
+</div></div>
 <div class="tour" id="tour"><div class="tour-hole" id="tour-hole"></div><div class="tour-pop" id="tour-pop" role="dialog" aria-live="polite"></div></div>
 
 <script>

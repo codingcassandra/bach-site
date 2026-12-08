@@ -284,6 +284,56 @@
   .lock{position:fixed;inset:0;background:var(--sky);z-index:200;display:none;align-items:center;justify-content:center;text-align:center;padding:30px}
   .lock.on{display:flex}
   .lock h2{font-family:var(--serif);font-size:44px;color:var(--navy);font-weight:500}
+  .act.super{color:#D9A520;font-size:24px}
+  .act.super:hover{background:#FFF7E0}
+  .stamp.super{left:50%;transform:translateX(-50%) rotate(-6deg);color:#C9941A;border-color:#E3B341;top:110px;white-space:nowrap}
+  .super-note{text-align:center;font-size:13.5px;color:var(--muted);margin-top:10px}
+  .super-note b{color:var(--navy)}
+  .superbtn{margin-top:12px;border:1px solid #E8D29A;background:#FFFBEF;color:#9A7414;border-radius:999px;padding:6px 13px;font:500 12px var(--sans);letter-spacing:.5px;cursor:pointer}
+  .superbtn:hover{background:#FFF3D1}
+  .superbtn.on{background:#F2C14E;border-color:#E3B341;color:#4A3500}
+  .wk .superbtn{display:inline-block}
+  .super-modal{text-align:center;max-width:420px}
+  .super-modal .super-star{width:60px;height:60px;margin:0 auto 8px;border-radius:50%;background:#FFF3D1;color:#D9A520;font-size:32px;display:grid;place-items:center}
+  .super-modal h3{font-family:var(--serif);font-size:26px;color:var(--navy);font-weight:600;margin:0 0 8px}
+  .super-modal h3 em{color:var(--tide)}
+  .super-modal p{color:var(--muted);font-size:15px;line-height:1.5}
+  .super-modal .tbtns{display:flex;gap:10px;justify-content:center;margin-top:18px}
+  .toppicks .tp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+  .tp{display:flex;align-items:center;gap:10px;border:1px dashed var(--line);border-radius:14px;padding:10px 12px}
+  .tp.on{border-style:solid;border-color:#E8D29A;background:#FFFBEF}
+  .tp .ico{font-size:20px}
+  .tp div{flex:1;min-width:0}
+  .tp small{display:block;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--tide);font-weight:600}
+  .tp b{display:block;font-weight:500;color:var(--navy);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tp:not(.on) b{color:var(--muted);font-weight:400}
+  .tp-bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .tp-b h5{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--tide);margin:0 0 6px}
+  .pl-act{display:flex;gap:4px;align-items:center}
+  .x.star{color:#D9A520;font-size:16px}
+  @media (max-width:760px){ .toppicks .tp-grid,.tp-bgrid{grid-template-columns:1fr} }
+  .sugform .field{margin-bottom:14px}
+  .sugform label{display:block;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--deep);font-weight:600;margin-bottom:6px}
+  .sugform label small{text-transform:none;letter-spacing:0;color:var(--muted);font-weight:400}
+  .sugform input,.sugform select,.sugform textarea{width:100%;box-sizing:border-box;border:1px solid var(--sea);border-radius:12px;padding:10px 12px;font:15px var(--sans);color:var(--ink);background:#fff}
+  .sugform .row2{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+  @media (max-width:600px){ .sugform .row2{grid-template-columns:1fr} }
+  .kchips{display:flex;flex-wrap:wrap;gap:8px}
+  .kchip{position:relative}
+  .kchip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+  .tp-b .picklist b,.picklist b{white-space:nowrap}
+  .kchip span{display:inline-block;border:1px solid var(--sea);border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer;background:#fff}
+  .kchip input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+  .kchip input:focus-visible+span{outline:2px solid var(--tide);outline-offset:2px}
+  .sug-h{font-family:var(--serif);font-size:28px;color:var(--navy);font-weight:600;margin:34px 0 12px}
+  .sug{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+  .sug-ico{font-size:24px;width:44px;height:44px;border-radius:50%;background:var(--sky);display:grid;place-items:center;flex:none}
+  .sug-body{flex:1;min-width:0}
+  .sug-k{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--tide);font-weight:600}
+  .sug h4{font-family:var(--serif);font-size:21px;color:var(--navy);margin:2px 0 4px;font-weight:600}
+  .sug h4 a{color:inherit}
+  .sug p{color:var(--ink);font-size:14.5px;margin:0 0 4px}
+  .sug-by{font-size:12.5px;color:var(--muted)}
   .tour{position:fixed;inset:0;z-index:160;display:none}
   .tour.on{display:block}
   .tour.dim{background:rgba(28,58,85,.55)}
@@ -413,12 +463,36 @@
       <div class="actions">
         <div class="act-wrap"><button class="act small" id="btn-back" title="Go back (Backspace)">↺</button><div class="act-label">Back</div></div>
         <div class="act-wrap"><button class="act no" id="btn-no" title="Not for me (←)">✕</button><div class="act-label">Pass</div></div>
+        <div class="act-wrap"><button class="act super" id="btn-super" title="Super like: your #1 pick">★</button><div class="act-label">Super</div></div>
         <div class="act-wrap"><button class="act yes" id="btn-yes" title="Love it (→)">♥</button><div class="act-label">Love</div></div>
       </div>
+      <div class="super-note" id="super-note"></div>
       <div class="keyhint">Swipe the card or tap ✕ / ♥. Tap the card itself to open its website and menu. Keyboard: ← → to vote, Backspace to go back, Enter to open.</div>
       <div class="mini-tally" id="mini-tally"></div>
     </div>
   </div>
+</div>
+
+<!-- SUGGEST -->
+<div class="view" id="view-suggest">
+  <section style="padding-top:50px">
+    <div class="wrap">
+      <div class="sec-head"><h2>Make a <em>suggestion</em></h2><p>Know a restaurant, activity, shop or stay that isn’t on the cards? Add it here for Bianca and the girls. No account needed.</p><div class="rule"></div></div>
+      <div class="panel sugform">
+        <div class="field"><label>What kind of suggestion?</label><div class="kchips" id="sugKinds"></div></div>
+        <div class="row2">
+          <div class="field"><label for="sugTitle">Name of the place or idea</label><input id="sugTitle" maxlength="90" placeholder="e.g. The Juice Bar, Nantucket"></div>
+          <div class="field"><label for="sugDest">Where?</label><select id="sugDest"></select></div>
+        </div>
+        <div class="field"><label for="sugLink">Website or link <small>(optional)</small></label><input id="sugLink" maxlength="300" placeholder="https://…" inputmode="url"></div>
+        <div class="field"><label for="sugNote">Why you love it <small>(optional)</small></label><textarea id="sugNote" maxlength="400" rows="3" placeholder="Best ice cream on the island, perfect after dinner!"></textarea></div>
+        <div class="field" id="sug-name-row"><label for="sugName">Your name</label><input id="sugName" maxlength="40" placeholder="First name"></div>
+        <button class="pill solid" id="sugGo">Add suggestion 💡</button>
+      </div>
+      <h3 class="sug-h">Everyone’s suggestions</h3>
+      <div id="sugList"></div>
+    </div>
+  </section>
 </div>
 
 <!-- MY PICKS -->
@@ -481,6 +555,10 @@
   </div>
 </div>
 <div class="toast" id="toast"></div>
+<div class="modal-bg" id="superModal" role="dialog" aria-modal="true"><div class="modal super-modal">
+  <div class="super-star">★</div><h3 id="superTitle"></h3><p id="superText"></p>
+  <div class="tbtns"><button class="pill" id="superNo">Cancel</button><button class="pill solid" id="superYes">Yes, super like ⭐</button></div>
+</div></div>
 <div class="tour" id="tour"><div class="tour-hole" id="tour-hole"></div><div class="tour-pop" id="tour-pop" role="dialog" aria-live="polite"></div></div>
 
 <script>
@@ -888,7 +966,7 @@ async function api(path, opts={}){
 }
 
 // ---------- tabs / routing ----------
-const VIEWS = [['overview','Home'],['activities','🥂 Activities'],['restaurants','🍽️ Restaurants'],['shopping','🛍️ Shopping'],['stays','🏡 Stays'],['my-picks','♥ My Picks']];
+const VIEWS = [['overview','Home'],['activities','🥂 Activities'],['restaurants','🍽️ Restaurants'],['shopping','🛍️ Shopping'],['stays','🏡 Stays'],['my-picks','♥ My Picks'],['suggest','💡 Suggest']];
 function renderTabs(){
   const list = [...VIEWS]; if(itinHasContent()) list.push(['itinerary','🗓 Itinerary']); if(isAdmin()) list.push(['bride','👰 Bride\u2019s Dashboard']);
   $('#tabs').innerHTML = list.map(([k,l])=>`<button class="tab ${k==='bride'?'bride':''} ${currentTab===k?'on':''}" data-tab="${k}">${l}</button>`).join('');
@@ -896,11 +974,12 @@ function renderTabs(){
 }
 function go(tab, push=true){
   if(tab==='bride' && !isAdmin()) tab='overview';
-  if(!['overview','activities','restaurants','shopping','stays','my-picks','bride','itinerary'].includes(tab)) tab='overview';
+  if(!['overview','activities','restaurants','shopping','stays','my-picks','suggest','bride','itinerary'].includes(tab)) tab='overview';
   currentTab = tab;
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
   if(TABS[tab]){ $('#view-swipe').classList.add('on'); renderSwipe(); }
   else if(tab==='my-picks'){ $('#view-picks').classList.add('on'); renderPicks(); }
+  else if(tab==='suggest'){ $('#view-suggest').classList.add('on'); renderSuggest(); }
   else if(tab==='bride'){ $('#view-bride').classList.add('on'); renderBride(); }
   else if(tab==='itinerary'){ $('#view-itinerary').classList.add('on'); renderItinerary(); }
   else { $('#view-overview').classList.add('on'); renderSwipeHub(); }
@@ -965,7 +1044,7 @@ async function logout(){
 function afterAuth(){
   renderAcct(); renderTabs(); renderBanner();
   if(isAdmin()) startAdminPoll(); else if(currentTab==='bride') go('overview');
-  if(TABS[currentTab]) renderSwipe(); else if(currentTab==='my-picks') renderPicks(); else if(currentTab==='bride') renderBride(); else if(currentTab==='itinerary') renderItinerary(); else if(currentTab==='overview') renderSwipeHub();
+  if(TABS[currentTab]) renderSwipe(); else if(currentTab==='my-picks') renderPicks(); else if(currentTab==='bride') renderBride(); else if(currentTab==='itinerary') renderItinerary(); else if(currentTab==='overview'){ renderSwipeHub(); renderDates(); renderQuick(); } else if(currentTab==='suggest') renderSuggest();
 }
 
 // ---------- saving votes ----------
@@ -998,7 +1077,7 @@ const firstSwipeTab = () => Object.keys(TABS).find(k=>tabLeft(k)) || 'activities
 const HUB_BLURB = {activities:'Sails, tastings, spa days & nights out', restaurants:'Pick the big bachelorette dinner', shopping:'Boutique streets & island shops', stays:'Hotels & big houses for 6–8'};
 function renderSwipeHub(){
   const el = $('#swipe-hub'); if(!el) return;
-  const total = ITEMS.length, done = ITEMS.filter(i=>votes[i.id]).length, loves = ITEMS.filter(i=>votes[i.id]?.v===1).length;
+  const total = ITEMS.length, done = ITEMS.filter(i=>votes[i.id]).length, loves = ITEMS.filter(i=>votes[i.id]?.v>0).length;
   const start = firstSwipeTab();
   el.innerHTML = `
     <button class="start-big" data-tab="${start}">${done ? (done<total ? 'Keep swiping' : 'Review my picks') : 'Start swiping'} <span>♥</span></button>
@@ -1036,7 +1115,7 @@ function cardArt(dest){
 }
 function cardHTML(i, cls){
   return `<div class="card ${cls}" data-id="${i.id}">
-    <div class="stamp like">LOVE</div><div class="stamp nope">PASS</div>
+    <div class="stamp like">LOVE</div><div class="stamp nope">PASS</div><div class="stamp super">★ TOP PICK</div>
     <div class="art">${i.img ? `<img class="photo" src="${i.img}" alt="" loading="lazy" draggable="false">${i.credit?`<span class="credit">Photo: ${esc(i.credit)}</span>`:''}` : cardArt(i.dest)}<span class="destchip">${esc(DNAME[i.dest])}</span><span class="caticon">${i.icon}</span>${i.fav?'<span class="favchip">★ Bach favorite</span>':''}</div>
     <div class="body">
       <div class="kind">${KIND_LABEL[i.kind]}</div>
@@ -1067,13 +1146,14 @@ function renderSwipe(){
     deck.innerHTML = (rem[1]?cardHTML(rem[1],'under'):'') + cardHTML(rem[0],'top');
     attachDrag(deck.querySelector('.card.top'));
   }
-  $('#btn-no').disabled = $('#btn-yes').disabled = !rem.length;
+  $('#btn-no').disabled = $('#btn-yes').disabled = $('#btn-super').disabled = !rem.length;
+  const cs = currentSuper(tab); $('#super-note').innerHTML = cs ? `⭐ Your top ${superCatLabel(tab)}: <b>${esc(superName(cs))}</b>` : `☆ Tap the star to make one your top ${superCatLabel(tab)}`;
   $('#btn-back').disabled = !lastVotedIn(tab);
   renderMiniTally(tab);
 }
 function renderMiniTally(tab){
   const counts = {}; D.forEach(d=>counts[d.id]=0);
-  ITEMS.filter(i=>i.tab===tab && votes[i.id]?.v===1).forEach(i=>counts[i.dest]++);
+  ITEMS.filter(i=>i.tab===tab && votes[i.id]?.v>0).forEach(i=>counts[i.dest]++);
   const max = Math.max(1,...Object.values(counts));
   const any = Object.values(counts).some(n=>n);
   $('#mini-tally').innerHTML = `<h6>Your ${TABS[tab].label.toLowerCase()} loves by destination</h6>` +
@@ -1083,8 +1163,8 @@ function renderMiniTally(tab){
 function vote(v){
   const card = $('#deck .card.top'); if(!card) return;
   const id = card.dataset.id;
-  card.style.transform = `translateX(${v>0?560:-560}px) rotate(${v>0?24:-24}deg)`; card.style.opacity = '0';
-  card.querySelector(v>0?'.stamp.like':'.stamp.nope').style.opacity = 1;
+  card.style.transform = v===2 ? 'translateY(-620px) scale(.9)' : `translateX(${v>0?560:-560}px) rotate(${v>0?24:-24}deg)`; card.style.opacity = '0';
+  card.querySelector(v===2?'.stamp.super':v>0?'.stamp.like':'.stamp.nope').style.opacity = 1;
   votes[id] = {v, t: Date.now()}; if(front[currentTab]===id) delete front[currentTab];
   persist();
   setTimeout(renderSwipe, 260);
@@ -1120,7 +1200,7 @@ document.addEventListener('keydown', e=>{
 function destStats(v){
   const s = {}; D.forEach(d=>s[d.id]={likes:0,nopes:0,byTab:{activities:[0,0],restaurants:[0,0],shopping:[0,0],stays:[0,0]}});
   Object.entries(v||{}).forEach(([id,x])=>{ const it=ITEM[id]; if(!it||!x) return; const st=s[it.dest];
-    if(x.v===1){ st.likes++; st.byTab[it.tab][0]++; } else { st.nopes++; } st.byTab[it.tab][1]++; });
+    if(x.v>0){ st.likes++; st.byTab[it.tab][0]++; } else { st.nopes++; } st.byTab[it.tab][1]++; });
   return s;
 }
 const rate = s => (s.likes+s.nopes) ? s.likes/(s.likes+s.nopes) : 0;
@@ -1133,15 +1213,15 @@ function topDest(v){
 // ---------- my picks ----------
 function renderPicks(){
   const s = destStats(votes), n = Object.keys(votes).filter(k=>ITEM[k]).length;
-  const likes = Object.entries(votes).filter(([k,x])=>ITEM[k]&&x.v===1).map(([k])=>ITEM[k]);
+  const likes = Object.entries(votes).filter(([k,x])=>ITEM[k]&&x.v>0).map(([k])=>ITEM[k]);
   const top = topDest(votes);
   $('#picks-sub').textContent = me ? `Saved to your account, ${me.name} — Bianca can see these.` : 'You\u2019re a guest — these picks are saved on this device only.';
   const cn = $('#picks-cloudnote');
   if(!me){ cn.classList.remove('hide'); cn.innerHTML = `Want Bianca to see your favorites? <a href="#" data-join>Sign up or log in</a> — it\u2019s optional.`; } else cn.classList.add('hide');
-  if(!n){ $('#picks').innerHTML = `<div class="panel" style="text-align:center"><h3>No swipes yet</h3><p class="hint">Head to Activities, Restaurants, Shopping or Stays and start swiping.</p><button class="pill solid" data-tab="activities">Start swiping →</button></div>`; return; }
+  if(!n){ $('#picks').innerHTML = topPicksHTML() + `<div class="panel" style="text-align:center"><h3>No swipes yet</h3><p class="hint">Head to Activities, Restaurants, Shopping or Stays and start swiping.</p><button class="pill solid" data-tab="activities">Start swiping →</button></div>`; return; }
   const max = Math.max(1,...D.map(d=>s[d.id].likes));
   const ranked = [...D].sort((a,b)=>s[b.id].likes-s[a.id].likes || rate(s[b.id])-rate(s[a.id]));
-  $('#picks').innerHTML = `
+  $('#picks').innerHTML = topPicksHTML() + `
     <div class="statrow">
       <div class="stat"><div class="n">${n}</div><div class="l">Swipes</div></div>
       <div class="stat"><div class="n">${likes.length}</div><div class="l">Loves ♥</div></div>
@@ -1152,7 +1232,7 @@ function renderPicks(){
     </div>
     <div class="grid2">${ranked.filter(d=>s[d.id].likes).map(d=>`
       <div class="panel"><h3>${d.name}</h3><p class="hint">${s[d.id].likes} loved · ${s[d.id].nopes} passed</p>
-        <ul class="picklist">${likes.filter(i=>i.dest===d.id).map(i=>`<li><span>${i.icon} ${esc(i.title)} <small>· ${KIND_LABEL[i.kind]}</small></span><button class="x" data-unlike="${i.id}">remove</button></li>`).join('')}</ul>
+        <ul class="picklist">${likes.filter(i=>i.dest===d.id).map(i=>`<li><span>${isSuper(i.id)?'⭐':i.icon} ${esc(i.title)} <small>· ${KIND_LABEL[i.kind]}</small></span><span class="pl-act"><button class="x star ${isSuper(i.id)?'on':''}" data-super="${i.id}" title="${isSuper(i.id)?'Remove super like':'Super like'}">${isSuper(i.id)?'★':'☆'}</button><button class="x" data-unlike="${i.id}">remove</button></span></li>`).join('')}</ul>
       </div>`).join('')}</div>
     <div style="text-align:center;margin-top:10px"><button class="pill danger" id="resetPicks">Start over</button></div>`;
 }
@@ -1171,11 +1251,11 @@ function renderBride(){
   active.forEach(([id,m])=>{
     const s = destStats(m.votes); D.forEach(d=>{ agg[d.id].likes+=s[d.id].likes; agg[d.id].nopes+=s[d.id].nopes; Object.keys(s[d.id].byTab).forEach(t=>{ agg[d.id].byTab[t][0]+=s[d.id].byTab[t][0]; agg[d.id].byTab[t][1]+=s[d.id].byTab[t][1]; }); });
     const t = topDest(m.votes); if(t) agg[t].top++;
-    Object.entries(m.votes||{}).forEach(([k,x])=>{ if(ITEM[k] && x && x.v===1) itemLikes[k]=(itemLikes[k]||0)+1; });
+    Object.entries(m.votes||{}).forEach(([k,x])=>{ if(ITEM[k] && x && x.v>0) itemLikes[k]=(itemLikes[k]||0)+1; });
   });
   const ranked = [...D].sort((a,b)=>agg[b.id].likes-agg[a.id].likes || rate(agg[b.id])-rate(agg[a.id]));
   const maxL = Math.max(1,...D.map(d=>agg[d.id].likes));
-  const totalSwipes = active.reduce((n,[,m])=>n+Object.keys(m.votes||{}).length,0);
+  const totalSwipes = active.reduce((n,[,m])=>n+Object.keys(m.votes||{}).filter(k=>ITEM[k]).length,0);
   const leader = ranked[0] && agg[ranked[0].id].likes ? ranked[0] : null;
   const topItems = Object.entries(itemLikes).sort((a,b)=>b[1]-a[1]).slice(0,10);
   const pct = x => Math.round(x*100)+'%';
@@ -1183,7 +1263,7 @@ function renderBride(){
 
   const memberRow = ([id,m])=>{
     const t = topDest(m.votes), s = destStats(m.votes);
-    const likes = Object.values(m.votes||{}).filter(x=>x&&x.v===1).length;
+    const likes = Object.values(m.votes||{}).filter(x=>x&&x.v>0).length;
     const isBride = !!m.isAdmin;
     const self = me && String(id)===String(me.id);
     return `<tr>
@@ -1203,6 +1283,7 @@ function renderBride(){
       <div class="stat"><div class="n" style="font-size:30px">${leader?leader.name:'—'}</div><div class="l">Group favorite so far</div></div>
     </div>
     ${!active.length?`<div class="panel"><h3>No picks yet</h3><p class="hint">Once the girls tap “Save my picks” and start swiping, their choices show up here live. Guests who don\u2019t save aren\u2019t counted.</p></div>`:''}
+    ${active.length?brideTopPicksHTML(active):''}
     <div class="grid2">
       <div class="panel"><h3>Destination leaderboard</h3><p class="hint">Total ♥ across everyone, love rate, and how many girls rank it #1.</p>
         ${ranked.map(d=>`<div class="bar-row"><span class="lbl">${d.name}</span><div class="bar"><i style="width:${agg[d.id].likes/maxL*100}%"></i></div><span class="val">${agg[d.id].likes} ♥</span></div>
@@ -1267,7 +1348,7 @@ function syncItinToDecision(){
   return false;
 }
 function itemLikesFor(){
-  const c = {}; Object.values(members).filter(m=>!m.blocked).forEach(m=>Object.entries(m.votes||{}).forEach(([k,x])=>{ if(x&&x.v===1) c[k]=(c[k]||0)+1; }));
+  const c = {}; Object.values(members).filter(m=>!m.blocked).forEach(m=>Object.entries(m.votes||{}).forEach(([k,x])=>{ if(x&&x.v>0) c[k]=(c[k]||0)+1; }));
   return c;
 }
 function slotDisplay(val){
@@ -1365,7 +1446,7 @@ function renderDates(){
   $('#dates').innerHTML = WEEKENDS.map(w=>`<div class="wk ${w.star?'star':''}">
     ${w.star?'<span class="tag-b">top pick</span>':''}
     <div class="wk-l">${esc(w.label)}</div><div class="wk-d">${esc(w.dates)}</div>
-    <div class="wk-off">${esc(w.off)} · ${w.nights} nights</div><p>${esc(w.note)}</p></div>`).join('');
+    <div class="wk-off">${esc(w.off)} · ${w.nights} nights</div><p>${esc(w.note)}</p>${superBtn('week--'+w.id,'weekend')}</div>`).join('');
   $('#datefit').innerHTML = D.map(d=>`<div class="bar-row" style="grid-template-columns:140px 1fr;align-items:start"><span class="lbl">${d.name}</span><span style="color:var(--muted);font-size:14px">${esc(d.dateFit)}</span></div>`).join('');
 }
 
@@ -1380,6 +1461,7 @@ function renderQuick(){
       <div class="qrow"><span>Door to door</span><span>${d.time.replace(' door to door','')}</span></div>
       <div class="qrow"><span>Cost</span><span>${d.cost}</span></div>
       <div class="qrow"><span>Score</span><span>${total(d)} / 30</span></div>
+      ${superBtn('dest--'+d.id,'destination')}
     </div>`).join('');
 }
 let sortKey='total', sortDir=-1;
@@ -1438,6 +1520,7 @@ document.addEventListener('click', async e=>{
 $('#btn-yes').addEventListener('click', ()=>vote(1));
 $('#btn-no').addEventListener('click', ()=>vote(-1));
 $('#btn-back').addEventListener('click', undo);
+$('#btn-super').addEventListener('click', ()=>superTopCard());
 $('#destFilter').addEventListener('change', e=>{ destFilter[currentTab]=e.target.value; renderSwipe(); });
 $('#joinCancel').addEventListener('click', ()=>$('#joinModal').classList.remove('on'));
 $('#joinPass').addEventListener('keydown', e=>{ if(e.key==='Enter') doJoin(); });
@@ -1471,12 +1554,130 @@ async function initCloud(){
 }
 setInterval(async ()=>{ if(cloud!=='on' || document.hidden) return; try{ const r = await api('/api/me'); decision = r.decision||null; if(!isAdmin()) itin = r.itinerary||null; renderBanner(); renderTabs(); if(currentTab==='itinerary') renderItinerary(); if(r.blocked) $('#lock').classList.add('on'); }catch(e){} }, 60000);
 
-// ---------- boot ----------
-renderQuick(); renderTable(); renderFilters(); renderDests(); renderDates(); renderAcct(); renderBanner();
-me = null;
-go((location.hash||'#overview').slice(1), false);
-if(!lsGet('bvTourDone', false)) setTimeout(()=>{ if(!document.querySelector('.modal-bg.on')) startTour(); }, 600);
-initCloud();
+
+// ---------- super likes: one top pick per category ----------
+// Stored in votes with v:2. Destinations and weekends use keys "dest--<id>" and "week--<id>".
+function superCat(key){
+  if(key.startsWith('dest--')) return 'destination';
+  if(key.startsWith('week--')) return 'weekend';
+  return ITEM[key] ? ITEM[key].tab : null;
+}
+function superCatLabel(cat){ return ({destination:'destination', weekend:'weekend', activities:'activity', restaurants:'restaurant', shopping:'shopping spot', stays:'place to stay'})[cat] || 'pick'; }
+function superName(key){
+  if(key.startsWith('dest--')) return DNAME[key.slice(6)] || key.slice(6);
+  if(key.startsWith('week--')){ const w = WEEKENDS.find(x=>x.id===key.slice(6)); return w ? `${w.label} (${w.dates})` : key.slice(6); }
+  return ITEM[key] ? ITEM[key].title : key;
+}
+function currentSuper(cat, v){ v = v || votes; return Object.keys(v).find(k=>v[k] && v[k].v===2 && superCat(k)===cat) || null; }
+function isSuper(key){ return votes[key]?.v===2; }
+var pendingSuper = null;
+function askSuper(key){
+  const cat = superCat(key); if(!cat) return;
+  const prev = currentSuper(cat);
+  pendingSuper = key;
+  $('#superTitle').innerHTML = `Super like <em>${esc(superName(key))}</em>?`;
+  $('#superText').innerHTML = `This makes it your <b>#1 ${superCatLabel(cat)}</b>. You get one super like per category${me?', and Bianca sees it on her dashboard':''}.` +
+    (prev && prev!==key ? `<br><br>It will replace your current top ${superCatLabel(cat)}: <b>${esc(superName(prev))}</b>.` : '');
+  $('#superModal').classList.add('on');
+  setTimeout(()=>$('#superYes').focus(), 50);
+}
+function closeSuper(){ pendingSuper = null; $('#superModal').classList.remove('on'); }
+function applySuper(key){
+  const cat = superCat(key), prev = currentSuper(cat);
+  if(prev && prev!==key){ if(ITEM[prev]) votes[prev] = {v:1, t:Date.now()}; else delete votes[prev]; }
+  const top = $('#deck .card.top');
+  if(TABS[currentTab] && top && top.dataset.id===key){ if(front[currentTab]===key) delete front[currentTab]; vote(2); }
+  else { votes[key] = {v:2, t:Date.now()}; persist(); rerenderView(); }
+  toast(`⭐ ${superName(key)} is your top ${superCatLabel(cat)}`);
+}
+function unSuper(key){
+  if(ITEM[key]) votes[key] = {v:1, t:Date.now()}; else delete votes[key];
+  persist(); rerenderView(); toast('Super like removed');
+}
+function rerenderView(){
+  if(currentTab==='overview'){ renderDates(); renderQuick(); renderSwipeHub(); }
+  else if(currentTab==='my-picks') renderPicks();
+  else if(TABS[currentTab]) renderSwipe();
+}
+function superBtn(key, label){
+  const on = isSuper(key);
+  return `<button class="superbtn ${on?'on':''}" data-super="${key}" title="${on?'Remove super like':'Super like'}">${on?'★ Your top '+label:'☆ Super like'}</button>`;
+}
+function topPicksHTML(){
+  const cats = [['destination','📍','Destination','overview'],['weekend','🗓','Weekend','overview'],['activities','🥂','Activity','activities'],['restaurants','🍽️','Restaurant','restaurants'],['shopping','🛍️','Shopping','shopping'],['stays','🏡','Place to stay','stays']];
+  return `<div class="panel toppicks"><h3>⭐ Your top picks</h3><p class="hint">One super like per category. Tap ☆ on a destination, a weekend, or any card (or on your loves below) to choose.</p>
+    <div class="tp-grid">${cats.map(([c,ico,lbl,tab])=>{ const k = currentSuper(c);
+      return `<div class="tp ${k?'on':''}"><span class="ico">${ico}</span><div><small>${lbl}</small><b>${k?esc(superName(k)):'Not picked yet'}</b></div>${k?`<button class="x" data-unsuper="${k}">remove</button>`:`<button class="x" data-tab="${tab}" ${c==='destination'?'data-scrollto="quick-sec"':c==='weekend'?'data-scrollto="dates-sec"':''}>choose</button>`}</div>`; }).join('')}</div></div>`;
+}
+function brideTopPicksHTML(active){
+  const cats = [['destination','📍 Destination'],['weekend','🗓 Weekend'],['activities','🥂 Activity'],['restaurants','🍽️ Restaurant'],['shopping','🛍️ Shopping'],['stays','🏡 Place to stay']];
+  const rows = cats.map(([c,lbl])=>{
+    const tally = {};
+    active.forEach(([,m])=>{ const k = currentSuper(c, m.votes||{}); if(k){ (tally[k] ||= []).push(m.name||'Someone'); } });
+    const list = Object.entries(tally).sort((a,b)=>b[1].length-a[1].length);
+    return `<div class="tp-b"><h5>${lbl}</h5>${list.length ? `<ul class="picklist">${list.slice(0,4).map(([k,names])=>`<li><span>${esc(superName(k))} <small>· ${esc(names.join(', '))}</small></span><b>${names.length} ⭐</b></li>`).join('')}</ul>` : '<p class="hint">No super likes yet.</p>'}</div>`;
+  }).join('');
+  return `<div class="panel"><h3>⭐ The girls’ top picks</h3><p class="hint">Each girl gets one super like per category — these are the things they want most.</p><div class="tp-bgrid">${rows}</div></div>`;
+}
+document.addEventListener('click', e=>{
+  const s = e.target.closest('[data-super]');
+  if(s){ e.preventDefault(); e.stopPropagation(); const k = s.dataset.super; if(isSuper(k)) unSuper(k); else askSuper(k); return; }
+  const u = e.target.closest('[data-unsuper]'); if(u){ e.preventDefault(); e.stopPropagation(); unSuper(u.dataset.unsuper); return; }
+  const st = e.target.closest('[data-scrollto]'); if(st){ e.preventDefault(); e.stopPropagation(); go('overview'); setTimeout(()=>document.getElementById(st.dataset.scrollto).scrollIntoView({behavior:'smooth'}), 60); return; }
+  if(e.target.closest('#superYes')){ const k = pendingSuper; closeSuper(); if(k) applySuper(k); return; }
+  if(e.target.closest('#superNo') || e.target.id==='superModal') closeSuper();
+}, true);
+document.addEventListener('keydown', e=>{ if($('#superModal').classList.contains('on') && e.key==='Escape'){ e.stopImmediatePropagation(); closeSuper(); } }, true);
+function superTopCard(){ const c = $('#deck .card.top'); if(c) askSuper(c.dataset.id); }
+
+// ---------- suggestions tab ----------
+var suggestions = null, suggestBusy = false;
+var SUG_KINDS = [['activity','🥂','Activity'],['restaurant','🍽️','Restaurant'],['shopping','🛍️','Shopping'],['stay','🏡','Place to stay'],['destination','📍','Destination'],['dates','🗓','Dates'],['other','💡','Other']];
+async function loadSuggestions(){
+  try{ suggestions = (await api('/api/suggestions')).suggestions; }catch(e){ suggestions = suggestions || []; }
+  if(currentTab==='suggest') renderSuggestList();
+}
+function renderSuggest(){
+  $('#sug-name-row').classList.toggle('hide', !!me);
+  $('#sugDest').innerHTML = `<option value="">Any / not sure</option>` + D.map(d=>`<option value="${d.id}">${d.name}</option>`).join('') + `<option value="elsewhere">Somewhere else</option>`;
+  $('#sugKinds').innerHTML = SUG_KINDS.map(([k,i,l],n)=>`<label class="kchip"><input type="radio" name="sugKind" value="${k}" ${n===0?'checked':''}><span>${i} ${l}</span></label>`).join('');
+  renderSuggestList(); loadSuggestions();
+}
+function renderSuggestList(){
+  const el = $('#sugList'); if(!el) return;
+  if(suggestions===null){ el.innerHTML = '<p class="hint">Loading suggestions…</p>'; return; }
+  if(cloud==='off'){ el.innerHTML = '<p class="hint">Suggestions need the server, which isn’t reachable right now.</p>'; return; }
+  if(!suggestions.length){ el.innerHTML = '<div class="panel" style="text-align:center"><h3>No suggestions yet</h3><p class="hint">Be the first! Know a great spot that isn’t on the cards?</p></div>'; return; }
+  const K = Object.fromEntries(SUG_KINDS.map(([k,i,l])=>[k,[i,l]]));
+  el.innerHTML = suggestions.map(s=>{ const [i,l] = K[s.kind] || K.other; const dn = s.dest==='elsewhere' ? 'Somewhere else' : (DNAME[s.dest]||'');
+    return `<div class="sug"><div class="sug-ico">${i}</div><div class="sug-body">
+      <div class="sug-k">${l}${dn?' · '+esc(dn):''}</div>
+      <h4>${s.link?`<a href="${esc(s.link)}" target="_blank" rel="noopener nofollow">${esc(s.title)} ↗</a>`:esc(s.title)}</h4>
+      ${s.note?`<p>${esc(s.note)}</p>`:''}
+      <div class="sug-by">Suggested by ${esc(s.name)} · ${new Date(s.at).toLocaleDateString(undefined,{month:'short',day:'numeric'})}</div></div>
+      ${s.canDelete?`<button class="x" data-delsug="${s.id}">remove</button>`:''}</div>`; }).join('');
+}
+async function submitSuggestion(){
+  if(suggestBusy) return;
+  const body = { kind: (document.querySelector('input[name="sugKind"]:checked')||{}).value, dest: $('#sugDest').value, title: $('#sugTitle').value, link: $('#sugLink').value, note: $('#sugNote').value, name: $('#sugName').value };
+  if(!body.title.trim()){ toast('Add the name of the place or idea'); $('#sugTitle').focus(); return; }
+  if(!me && !body.name.trim()){ toast('Add your name so Bianca knows who it’s from'); $('#sugName').focus(); return; }
+  suggestBusy = true; $('#sugGo').disabled = true;
+  try{
+    const r = await api('/api/suggestions', {method:'POST', body});
+    (suggestions ||= []).unshift(r.suggestion);
+    ['#sugTitle','#sugLink','#sugNote'].forEach(s=>$(s).value='');
+    renderSuggestList(); toast('Thanks! Your suggestion was added 💡');
+  }catch(err){ toast(err.message || 'Could not send that'); }
+  suggestBusy = false; $('#sugGo').disabled = false;
+}
+document.addEventListener('click', async e=>{
+  if(e.target.closest('#sugGo')){ e.preventDefault(); submitSuggestion(); return; }
+  const d = e.target.closest('[data-delsug]');
+  if(d){ e.preventDefault(); d.disabled = true;
+    try{ await api('/api/suggestions/'+d.dataset.delsug, {method:'DELETE'}); suggestions = suggestions.filter(s=>String(s.id)!==d.dataset.delsug); renderSuggestList(); toast('Suggestion removed'); }
+    catch(err){ toast(err.message||'Could not remove'); d.disabled = false; } }
+});
 
 // ---------- guided tour (works for guests, no account needed) ----------
 const TOUR = [
@@ -1485,10 +1686,12 @@ const TOUR = [
   {tab:'overview', el:'#swipe-hub .hub-tiles', title:'Pick a category', text:'Jump into any category. The bars fill up as you go, so you always know what’s left.'},
   {tab:'activities', el:'#deck .card.top', title:'Love it or pass', text:'Drag the card right if you love it, left if you’d pass. Tap the photo or “Visit website” to see the real place.'},
   {tab:'activities', el:'.actions', title:'Or use the buttons', text:'♥ to love, ✕ to pass, ↺ to undo your last swipe. On a computer, the ← → arrow keys work too.'},
+  {tab:'activities', el:'#btn-super', title:'⭐ Super like your #1', text:'Found THE one? Tap ★ to make it your top pick. You get one per category (activity, restaurant, shopping and stay), and we’ll ask you to confirm first.'},
   {tab:'activities', el:'#destFilter', title:'Focus on one destination', text:'Only care about Key West or Napa? Filter the deck to one place.'},
   {tab:'activities', el:'#mini-tally', title:'Watch your favorites add up', text:'Every ♥ counts toward a destination, so you can see which trip you’re leaning toward.'},
-  {tab:'my-picks', el:'#tabs [data-tab="my-picks"]', title:'My Picks', text:'Everything you loved, grouped by destination, plus your top match. You can remove a pick anytime.'},
-  {tab:'overview', el:'#quick-sec .sec-head', title:'Meet the destinations', text:'Further down Home: each destination with a guide, a side-by-side scorecard, and which weekends work with only one day off.'},
+  {tab:'my-picks', el:'#tabs [data-tab="my-picks"]', title:'My Picks', text:'Your top picks up top, then everything you loved grouped by destination. Change a super like or remove a pick anytime.'},
+  {tab:'suggest', el:'#tabs [data-tab="suggest"]', title:'💡 Suggest something', text:'Know a restaurant, activity, shop or place to stay that’s missing? Add it here with a link and a note. Everyone can see the suggestions, and you don’t need an account.'},
+  {tab:'overview', el:'#quick .qcard .superbtn', title:'Super like a destination', text:'Further down Home are the destination guides. Tap ☆ Super like on your favorite destination, and do the same on your favorite weekend under “When to go”.'},
   {tab:'overview', el:'#acct', title:'Sign up (optional)', text:'Guests can swipe freely, but picks stay on this device. Create a quick account so your picks are saved and Bianca can see them on her Bride’s Dashboard.'},
   {tab:'overview', title:'That’s it! 🥂', text:'Once Bianca picks the destination, the plan and the itinerary show up here for everyone. Now go swipe!', final:true},
 ];
@@ -1540,6 +1743,13 @@ document.addEventListener('keydown', e=>{
   else if(e.key==='ArrowRight' || e.key==='Enter'){ if(TOUR[tourStep].final) endTour(firstSwipeTab()); else { tourStep++; showTourStep(); } }
   else if(e.key==='ArrowLeft' && tourStep){ tourStep--; showTourStep(); }
 }, true);
+
+// ---------- boot ----------
+renderQuick(); renderTable(); renderFilters(); renderDests(); renderDates(); renderAcct(); renderBanner();
+me = null;
+go((location.hash||'#overview').slice(1), false);
+if(!lsGet('bvTourDone', false)) setTimeout(()=>{ if(!document.querySelector('.modal-bg.on')) startTour(); }, 600);
+initCloud();
 
 </script>
 </body>
