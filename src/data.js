@@ -14,7 +14,7 @@ const D = [
   fav:['Sunset sail on Nantucket Sound', 'Cru', 'Main Street & Centre Street', 'White Elephant', 'The Chicken Box'],
   hotels:[['The Nantucket Hotel & Resort','in town, pools, family-of-friends friendly suites'],['White Elephant','harborfront luxury with an on-site spa'],['Greydon House','chic boutique in the historic district'],['76 Main','sea-captain’s house turned boutique inn'],['The Wauwinet','secluded luxury between bay and ocean']],
   airbnb:{text:'A 4–5 bedroom in-town cottage or a ’Sconset beach house. Expect 3–7 night minimums in summer; local agencies (Fisher, Great Point, Lee) also list vetted homes.', q:'Nantucket--MA'},
-  dateFit:'Best on Labor Day weekend (Fri–Mon). The Boston connection eats travel time, so a regular weekend means taking Friday off and flying out first thing.',
+  dateFit:'Best on Labor Day weekend (Thu–Mon). The Boston connection eats travel time, so a regular weekend means taking Friday off and flying out first thing.',
   note:'Easiest routing from Orlando: nonstop MCO → BOS, then a 40-min hop to ACK. September (after Labor Day) is quieter and cheaper.'
  },
  {
@@ -50,7 +50,7 @@ const D = [
   fav:['Sunrise hot-air balloon ride', 'Calistoga mud baths', 'Bottega', 'Yountville', 'Carneros Resort and Spa'],
   hotels:[['Carneros Resort and Spa','private cottages among the vines'],['Solage, Auberge Collection','chic Calistoga resort with a great spa'],['Archer Hotel Napa','downtown with a rooftop bar'],['Andaz Napa','walkable downtown boutique'],['Auberge du Soleil','iconic hillside luxury']],
   airbnb:{text:'A pool-and-vineyard-view estate in Calistoga, St. Helena or Sonoma is the dream — many sleep 8–10. Check permit status; Napa County regulates short-term rentals.', q:'Calistoga--CA'},
-  dateFit:'Labor Day weekend is the move: ~5.5-hr flight plus a 3-hr time change, so the Monday holiday is what keeps this to 1 day off.',
+  dateFit:'Labor Day weekend is the move: ~5.5-hr flight plus a 3-hr time change, so starting Thursday and using the Monday holiday makes the trip worth it.',
   note:'Book a driver for winery days. Many tasting rooms are reservation-only and cap groups at 6–8, so book 4–8 weeks out.'
  },
  {

@@ -559,10 +559,10 @@ function renderBanner(){
   $('#banner').innerHTML = decision && DNAME[decision.dest] ? `<div class="banner">✨ It\u2019s official — Bianca\u2019s bachelorette is headed to <b>${esc(DNAME[decision.dest])}</b>${decision.dates?` · ${esc(decision.dates)}`:''} ✨</div>` : '';
 }
 
-// ---------- trip dates (Aug/Sep 2027, max 1 weekday off) ----------
+// ---------- trip dates (Aug/Sep 2027) ----------
 const WEEKENDS = [
-  {id:'labor-day', label:'Labor Day weekend', dates:'Fri Sep 3 – Mon Sep 6, 2027', start:'2027-09-03', len:4, off:'1 day off (Fri)', nights:3, star:true,
-   note:'Labor Day (Mon Sep 6) is a holiday for work and school, so you get 4 days for 1. The best option for Napa and Nantucket. It’s also the busiest, priciest weekend, so book early.'},
+  {id:'labor-day', label:'Labor Day weekend', dates:'Thu Sep 2 – Mon Sep 6, 2027', start:'2027-09-02', len:5, off:'2 days off (Thu, Fri)', nights:4, star:true,
+   note:'Labor Day (Mon Sep 6) is a holiday for work and school, so you get 5 days for 2. The best option for Napa and Nantucket. It’s also the busiest, priciest weekend, so book early.'},
   {id:'labor-day-sat', label:'Labor Day, no days off', dates:'Sat Sep 4 – Mon Sep 6, 2027', start:'2027-09-04', len:3, off:'0 days off', nights:2,
    note:'Fly out Saturday morning, home Monday evening. Works best for short flights: Charleston, the Keys, Boston, NYC.'},
   ...[['Aug 6 – Aug 8','Aug 5','2027-08-06'],['Aug 13 – Aug 15','Aug 12','2027-08-13'],['Aug 20 – Aug 22','Aug 19','2027-08-20'],['Aug 27 – Aug 29','Aug 26','2027-08-27'],
