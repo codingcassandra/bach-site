@@ -8,15 +8,15 @@ const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v ? JS
 const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} };
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('on'),2400); }
 
-const ICONS = {classy:'🥂', wine:'🍷', shop:'🛍️', spa:'🌿', dine:'🍽️', hotel:'🏨', rental:'🏡'};
-const CAT_LABELS = {classy:'Classy experiences', wine:'Wine & sips', shop:'Shopping', spa:'Massage & spa', dine:'Restaurant vibes'};
-const ORDER = ['classy','wine','shop','spa','dine'];
+const ICONS = {night:'🪩', classy:'🥂', wine:'🍷', shop:'🛍️', spa:'🌿', dine:'🍽️', hotel:'🏨', rental:'🏡'};
+const CAT_LABELS = {night:'Nights out', classy:'Classy experiences', wine:'Wine & sips', shop:'Shopping', spa:'Massage & spa', dine:'Restaurant vibes'};
+const ORDER = ['classy','night','wine','shop','spa','dine'];
 const DNAME = Object.fromEntries(D.map(d=>[d.id,d.name]));
 const DCOL = {nantucket:['#CFE6F5','#7FB5D9'], capecod:['#E1F0F8','#9CC7E4'], napa:['#E6EEF6','#9FB8D3'], charleston:['#D4EAF7','#86B9DD'], keys:['#CDEFF3','#6FC2D2'], boston:['#DDE7F1','#8EA9C8'], nyc:['#D9E2EC','#7C97B8']};
 
 // ---------- swipe items ----------
 const TABS = {
-  activities:{label:'Activities', title:'Swipe the <em>activities</em>', sub:'Sunset sails, tastings, spa days and more — love it or pass.'},
+  activities:{label:'Activities', title:'Swipe the <em>activities</em>', sub:'Sunset sails, tastings, spa days and big nights out — love it or pass.'},
   restaurants:{label:'Restaurants', title:'Swipe the <em>restaurants</em>', sub:'Where should the big bachelorette dinner be?'},
   shopping:{label:'Shopping', title:'Swipe the <em>shopping</em>', sub:'Boutique streets and island shops.'},
   stays:{label:'Airbnb / Hotels', title:'Swipe the <em>stays</em>', sub:'Hotels and big group rentals for 6–8.'}
@@ -52,9 +52,10 @@ const lucky = q => 'https://duckduckgo.com/?q=' + encodeURIComponent('\\ ' + q);
 
 const ITEMS = [];
 D.forEach(d => {
-  const add = (tab, kind, icon, [title, desc], extra={}) => ITEMS.push({id:`${d.id}--${kind}--${slug(title)}`, tab, kind, icon, dest:d.id, title, desc,
+  const add = (tab, kind, icon, [title, desc], extra={}) => ITEMS.push({id:`${d.id}--${kind}--${slug(title)}`, tab, kind, icon, dest:d.id, title, desc, fav:(d.fav||[]).includes(title),
     url: WEB[title] || lucky(`${title} ${d.name} ${d.state}`), official: !!WEB[title], ...extra});
   d.classy.forEach(x=>add('activities','classy',ICONS.classy,x));
+  d.night.forEach(x=>add('activities','night',ICONS.night,x));
   d.wine.forEach(x=>add('activities','wine',ICONS.wine,x));
   d.spa.forEach(x=>add('activities','spa',ICONS.spa,x));
   d.dine.forEach(x=>add('restaurants','dine',ICONS.dine,x));
@@ -63,8 +64,8 @@ D.forEach(d => {
   add('stays','rental',ICONS.rental,[`Group rental in ${d.name}`, d.airbnb.text],{url:airbnb(d.airbnb.q), official:true, siteLabel:'Browse Airbnb homes for 8'});
 });
 const ITEM = Object.fromEntries(ITEMS.map(i=>[i.id,i]));
-const KIND_LABEL = {classy:'Classy experience', wine:'Wine & sips', spa:'Massage & spa', dine:'Restaurant', shop:'Shopping', hotel:'Hotel', rental:'Airbnb / rental'};
-const TAB_OF_KIND = {classy:'activities', wine:'activities', spa:'activities', dine:'restaurants', shop:'shopping', hotel:'stays', rental:'stays'};
+const KIND_LABEL = {night:'Night out', classy:'Classy experience', wine:'Wine & sips', spa:'Massage & spa', dine:'Restaurant', shop:'Shopping', hotel:'Hotel', rental:'Airbnb / rental'};
+const TAB_OF_KIND = {night:'activities', classy:'activities', wine:'activities', spa:'activities', dine:'restaurants', shop:'shopping', hotel:'stays', rental:'stays'};
 
 function roundRobin(arr){
   const by = {}; arr.forEach(i => (by[i.dest] ||= []).push(i));
@@ -92,7 +93,7 @@ async function api(path, opts={}){
 }
 
 // ---------- tabs / routing ----------
-const VIEWS = [['overview','Overview'],['activities','Activities'],['restaurants','Restaurants'],['shopping','Shopping'],['stays','Airbnb / Hotels'],['my-picks','My Picks']];
+const VIEWS = [['overview','Home'],['activities','🥂 Activities'],['restaurants','🍽️ Restaurants'],['shopping','🛍️ Shopping'],['stays','🏡 Stays'],['my-picks','♥ My Picks']];
 function renderTabs(){
   const list = [...VIEWS]; if(itinHasContent()) list.push(['itinerary','🗓 Itinerary']); if(isAdmin()) list.push(['bride','👰 Bride\u2019s Dashboard']);
   $('#tabs').innerHTML = list.map(([k,l])=>`<button class="tab ${k==='bride'?'bride':''} ${currentTab===k?'on':''}" data-tab="${k}">${l}</button>`).join('');
@@ -107,7 +108,7 @@ function go(tab, push=true){
   else if(tab==='my-picks'){ $('#view-picks').classList.add('on'); renderPicks(); }
   else if(tab==='bride'){ $('#view-bride').classList.add('on'); renderBride(); }
   else if(tab==='itinerary'){ $('#view-itinerary').classList.add('on'); renderItinerary(); }
-  else $('#view-overview').classList.add('on');
+  else { $('#view-overview').classList.add('on'); renderSwipeHub(); }
   renderTabs();
   if(push){ try{ history.replaceState(null,'','#'+tab); }catch(e){ location.hash = tab; } window.scrollTo(0,0); }
 }
@@ -169,7 +170,7 @@ async function logout(){
 function afterAuth(){
   renderAcct(); renderTabs(); renderBanner();
   if(isAdmin()) startAdminPoll(); else if(currentTab==='bride') go('overview');
-  if(TABS[currentTab]) renderSwipe(); else if(currentTab==='my-picks') renderPicks(); else if(currentTab==='bride') renderBride(); else if(currentTab==='itinerary') renderItinerary();
+  if(TABS[currentTab]) renderSwipe(); else if(currentTab==='my-picks') renderPicks(); else if(currentTab==='bride') renderBride(); else if(currentTab==='itinerary') renderItinerary(); else if(currentTab==='overview') renderSwipeHub();
 }
 
 // ---------- saving votes ----------
@@ -193,9 +194,33 @@ async function flush(){
 window.addEventListener('pagehide', ()=>{ if(dirty && me){ try{ fetch('/api/votes',{method:'PUT',keepalive:true,credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({votes})}); }catch(e){} } });
 
 // ---------- swipe deck ----------
+const tabLeft = tab => ITEMS.filter(i=>i.tab===tab && !votes[i.id]).length;
+function nextSwipeTab(after){
+  const ks = Object.keys(TABS), i = ks.indexOf(after);
+  return [...ks.slice(i+1), ...ks.slice(0, Math.max(i,0))].find(k=>tabLeft(k)) || null;
+}
+const firstSwipeTab = () => Object.keys(TABS).find(k=>tabLeft(k)) || 'activities';
+const HUB_BLURB = {activities:'Sails, tastings, spa days & nights out', restaurants:'Pick the big bachelorette dinner', shopping:'Boutique streets & island shops', stays:'Hotels & big houses for 6–8'};
+function renderSwipeHub(){
+  const el = $('#swipe-hub'); if(!el) return;
+  const total = ITEMS.length, done = ITEMS.filter(i=>votes[i.id]).length, loves = ITEMS.filter(i=>votes[i.id]?.v===1).length;
+  const start = firstSwipeTab();
+  el.innerHTML = `
+    <button class="start-big" data-tab="${start}">${done ? (done<total ? 'Keep swiping' : 'Review my picks') : 'Start swiping'} <span>♥</span></button>
+    <p class="hub-stat">${done ? `${done} of ${total} swiped · ${loves} loved` : `${total} handpicked places across 7 destinations · start anywhere`}</p>
+    <div class="hub-tiles">${Object.entries(TABS).map(([k,T])=>{
+      const all = ITEMS.filter(i=>i.tab===k), n = all.filter(i=>votes[i.id]).length;
+      return `<button class="hub-tile ${n===all.length?'done':''}" data-tab="${k}">
+        <span class="ico">${ICONS[{activities:'classy',restaurants:'dine',shopping:'shop',stays:'rental'}[k]]}</span>
+        <b>${T.label}</b><small>${HUB_BLURB[k]}</small>
+        <span class="tbar"><i style="width:${n/all.length*100}%"></i></span>
+        <span class="tcount">${n===all.length ? 'All swiped ✓' : `${n} / ${all.length}`}</span></button>`; }).join('')}</div>`;
+  if(done===total) el.querySelector('.start-big').dataset.tab = 'my-picks';
+}
 function deckFor(tab){
   const f = destFilter[tab];
-  return roundRobin(ITEMS.filter(i=>i.tab===tab && (f==='all'||i.dest===f)));
+  const list = ITEMS.filter(i=>i.tab===tab && (f==='all'||i.dest===f));
+  return [...roundRobin(list.filter(i=>i.fav)), ...roundRobin(list.filter(i=>!i.fav))];   // bach favorites first
 }
 function remaining(tab){
   let r = deckFor(tab).filter(i=>!votes[i.id]);
@@ -217,7 +242,7 @@ function cardArt(dest){
 function cardHTML(i, cls){
   return `<div class="card ${cls}" data-id="${i.id}">
     <div class="stamp like">LOVE</div><div class="stamp nope">PASS</div>
-    <div class="art">${cardArt(i.dest)}<span class="destchip">${esc(DNAME[i.dest])}</span><span class="caticon">${i.icon}</span></div>
+    <div class="art">${cardArt(i.dest)}<span class="destchip">${esc(DNAME[i.dest])}</span><span class="caticon">${i.icon}</span>${i.fav?'<span class="favchip">★ Bach favorite</span>':''}</div>
     <div class="body">
       <div class="kind">${KIND_LABEL[i.kind]}</div>
       <h3>${esc(i.title)}</h3>
@@ -242,7 +267,7 @@ function renderSwipe(){
   $('#progress').textContent = `${all.length-rem.length} of ${all.length} swiped`;
   const deck = $('#deck');
   if(!rem.length){
-    deck.innerHTML = `<div class="empty"><h3>All swiped! ✨</h3><p>You\u2019ve been through every ${T.label.toLowerCase()} option${destFilter[tab]!=='all'?' for '+DNAME[destFilter[tab]]:''}.</p><button class="pill solid" data-tab="my-picks">See my picks</button></div>`;
+    deck.innerHTML = `<div class="empty"><h3>All swiped! ✨</h3><p>You\u2019ve been through every ${T.label.toLowerCase()} option${destFilter[tab]!=='all'?' for '+DNAME[destFilter[tab]]:''}.</p>${nextSwipeTab(tab)?`<button class="pill solid" data-tab="${nextSwipeTab(tab)}">Next: ${TABS[nextSwipeTab(tab)].label} →</button> `:''}<button class="pill${nextSwipeTab(tab)?'':' solid'}" data-tab="my-picks">See my picks</button></div>`;
   } else {
     deck.innerHTML = (rem[1]?cardHTML(rem[1],'under'):'') + cardHTML(rem[0],'top');
     attachDrag(deck.querySelector('.card.top'));
@@ -417,7 +442,7 @@ function renderBride(){
 
 // ---------- itinerary builder ----------
 const SLOTS = [['breakfast','☕','Breakfast'],['morning','🥂','Morning activity'],['lunch','🥗','Lunch'],['afternoon','🛍️','Afternoon activity'],['drinks','🍸','Drinks & sunset'],['dinner','🍽️','Dinner'],['late','✨','Late night']];
-const SLOT_KINDS = {breakfast:['dine'], morning:['classy','wine','spa','shop'], lunch:['dine'], afternoon:['classy','wine','spa','shop'], drinks:['wine','dine','classy'], dinner:['dine'], late:['wine','dine','classy']};
+const SLOT_KINDS = {breakfast:['dine'], morning:['classy','wine','spa','shop'], lunch:['dine'], afternoon:['classy','wine','spa','shop'], drinks:['night','wine','dine','classy'], dinner:['dine'], late:['night','wine','dine','classy']};
 const PRESETS = {
   breakfast:['Breakfast at the house','Coffee & pastry run','Hotel breakfast','Sleep in & skip it 😴'],
   morning:['Beach or pool morning','Travel day ✈️','Getting ready together','Free time'],

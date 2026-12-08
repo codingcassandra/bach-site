@@ -55,6 +55,25 @@
   .hero p.lede{max-width:640px;margin:0 auto;color:var(--muted);font-size:18px;font-weight:300}
   .chips{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:28px}
   .chip{background:var(--white);border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:13px;color:var(--navy)}
+  #swipe-hub{margin:30px auto 0;max-width:860px}
+  .start-big{display:inline-flex;align-items:center;gap:14px;border:0;cursor:pointer;background:linear-gradient(135deg,var(--navy),var(--deep));color:#fff;font-family:var(--sans);font-size:20px;letter-spacing:2px;text-transform:uppercase;font-weight:500;padding:20px 44px;border-radius:999px;box-shadow:0 14px 34px rgba(28,58,85,.28);transition:transform .2s, box-shadow .2s;animation:pulse 2.6s ease-in-out infinite}
+  .start-big span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--rose);font-size:17px;letter-spacing:0}
+  .start-big:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 18px 40px rgba(28,58,85,.34)}
+  @keyframes pulse{0%,100%{box-shadow:0 14px 34px rgba(28,58,85,.28)}50%{box-shadow:0 14px 34px rgba(28,58,85,.28),0 0 0 10px rgba(217,140,140,.18)}}
+  @media (prefers-reduced-motion:reduce){.start-big{animation:none}}
+  .hub-stat{color:var(--muted);font-size:14px;margin:12px 0 0;letter-spacing:.3px}
+  .hub-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+  .hub-tile{position:relative;text-align:left;cursor:pointer;background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:20px;padding:18px 16px 16px;display:flex;flex-direction:column;gap:4px;font-family:var(--sans);color:var(--ink);box-shadow:0 8px 22px rgba(28,58,85,.08);transition:transform .2s, box-shadow .2s}
+  .hub-tile:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(28,58,85,.14)}
+  .hub-tile .ico{font-size:26px;margin-bottom:4px}
+  .hub-tile b{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--navy)}
+  .hub-tile small{font-size:13px;color:var(--muted);line-height:1.35;min-height:35px}
+  .hub-tile .tbar{height:6px;border-radius:9px;background:var(--mist);overflow:hidden;margin-top:8px}
+  .hub-tile .tbar i{display:block;height:100%;background:linear-gradient(90deg,var(--tide),var(--rose))}
+  .hub-tile .tcount{font-size:12px;color:var(--muted);letter-spacing:.5px}
+  .hub-tile.done .tcount{color:var(--mint);font-weight:600}
+  @media (max-width:760px){ .hub-tiles{grid-template-columns:repeat(2,1fr)} .start-big{font-size:17px;padding:17px 34px} }
+  .card .favchip{position:absolute;top:16px;left:18px;background:var(--rose);color:#fff;border-radius:999px;padding:5px 12px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
   .cta-row{display:flex;justify-content:center;gap:10px;margin-top:26px;flex-wrap:wrap}
   .waves{display:block;width:100%;height:80px;margin-top:30px}
   .stripe{height:14px;background:repeating-linear-gradient(90deg,var(--sea) 0 28px,var(--white) 28px 56px)}
@@ -297,7 +316,8 @@
     <div class="wrap hero-inner">
       <div class="eyebrow">The Bachelorette of</div>
       <h1>Bianca <em>Velez</em></h1>
-      <p class="lede">Seven coastal &amp; wine-country contenders for one unforgettable girls' trip. Browse the guides, then swipe through activities, restaurants, shopping and stays — the bride sees what everyone loves.</p>
+      <p class="lede">Help plan the trip: swipe right on what you love, left on what you'd skip. Bianca sees what everyone loves and picks the winner.</p>
+      <div id="swipe-hub"></div>
       <div class="chips">
         <span class="chip">6 – 8 girls</span>
         <span class="chip">Aug / Sep 2027 · 1 day off max</span>
@@ -305,7 +325,7 @@
         <span class="chip">Classy · Coastal · Champagne</span>
       </div>
       <div class="cta-row">
-        <button class="pill solid" data-tab="activities">Start swiping →</button>
+        <button class="pill" data-scroll="quick-sec">Meet the destinations</button>
         <button class="pill" data-scroll="compare">See the scorecard</button>
         <button class="pill" data-scroll="dates-sec">Pick a weekend</button>
       </div>
@@ -317,7 +337,7 @@
   </header>
   <div class="stripe"></div>
 
-  <section>
+  <section id="quick-sec">
     <div class="wrap">
       <div class="sec-head"><h2>The <em>contenders</em></h2><p>Tap a card to jump to its full guide.</p><div class="rule"></div></div>
       <div class="grid7" id="quick"></div>
