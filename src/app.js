@@ -119,9 +119,9 @@ window.addEventListener('hashchange', ()=>{ const h=location.hash.slice(1); if(h
 function renderAcct(){
   const el = $('#acct');
   if(me){
-    el.innerHTML = `<span class="who">Hi, ${esc(me.name)}${isAdmin()?' <span class="tag-b">bride</span>':''}</span><div class="avatar" title="${esc(me.name)} (@${esc(me.username)})">${esc(me.name[0]||'?').toUpperCase()}</div><button class="pill" id="logout">Log out</button>`;
+    el.innerHTML = `<span class="who">Hi, ${esc(me.name)}${isAdmin()?' <span class="tag-b">bride</span>':''}</span><div class="avatar" title="${esc(me.name)} (@${esc(me.username)})">${esc(me.name[0]||'?').toUpperCase()}</div><button class="pill tourbtn" data-tour title="Take the tour">? Tour</button><button class="pill" id="logout">Log out</button>`;
   } else {
-    el.innerHTML = `<span class="who">Swiping as guest</span><button class="pill solid" id="openJoin">Log in / Sign up</button>`;
+    el.innerHTML = `<button class="pill tourbtn" data-tour title="Take the tour">? Tour</button><span class="who">Swiping as guest</span><button class="pill solid" id="openJoin">Log in / Sign up</button>`;
   }
 }
 let joinMode = 'signup';
@@ -681,4 +681,5 @@ setInterval(async ()=>{ if(cloud!=='on' || document.hidden) return; try{ const r
 renderQuick(); renderTable(); renderFilters(); renderDests(); renderDates(); renderAcct(); renderBanner();
 me = null;
 go((location.hash||'#overview').slice(1), false);
+if(!lsGet('bvTourDone', false)) setTimeout(()=>{ if(!document.querySelector('.modal-bg.on')) startTour(); }, 600);
 initCloud();

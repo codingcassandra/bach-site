@@ -284,6 +284,19 @@
   .lock{position:fixed;inset:0;background:var(--sky);z-index:200;display:none;align-items:center;justify-content:center;text-align:center;padding:30px}
   .lock.on{display:flex}
   .lock h2{font-family:var(--serif);font-size:44px;color:var(--navy);font-weight:500}
+  .tour{position:fixed;inset:0;z-index:160;display:none}
+  .tour.on{display:block}
+  .tour.dim{background:rgba(28,58,85,.55)}
+  .tour-hole{position:fixed;border-radius:18px;box-shadow:0 0 0 9999px rgba(28,58,85,.55);outline:3px solid var(--rose);transition:all .3s ease;pointer-events:none}
+  .tour.dim .tour-hole{display:none}
+  .tour-pop{position:fixed;background:var(--white);border-radius:20px;padding:20px 22px 18px;box-shadow:0 20px 50px rgba(28,58,85,.3);transition:top .3s ease,left .3s ease}
+  .tour-pop.center{top:50%!important;left:50%!important;transform:translate(-50%,-50%);width:min(400px,calc(100vw - 32px))!important;text-align:center;padding:30px 28px 24px}
+  .tour-pop .tstep{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--tide);font-weight:600}
+  .tour-pop h4{font-family:var(--serif);font-size:25px;font-weight:600;color:var(--navy);margin:6px 0 6px}
+  .tour-pop p{color:var(--muted);font-size:15px;line-height:1.5;margin:0}
+  .tour-pop .tbtns{display:flex;gap:8px;justify-content:space-between;margin-top:16px}
+  .tour-pop.center .tbtns{justify-content:center}
+  .tour-pop .tclose{position:absolute;top:10px;right:12px;border:0;background:none;font-size:16px;color:var(--muted);cursor:pointer}
   .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--navy);color:var(--white);padding:10px 20px;border-radius:999px;font-size:13.5px;transition:transform .3s;z-index:150}
   .toast.on{transform:translateX(-50%) translateY(0)}
 
@@ -329,6 +342,7 @@
         <span class="chip">Classy · Coastal · Champagne</span>
       </div>
       <div class="cta-row">
+        <button class="pill" data-tour>✨ Take the tour</button>
         <button class="pill" data-scroll="quick-sec">Meet the destinations</button>
         <button class="pill" data-scroll="compare">See the scorecard</button>
         <button class="pill" data-scroll="dates-sec">Pick a weekend</button>
@@ -467,6 +481,7 @@
   </div>
 </div>
 <div class="toast" id="toast"></div>
+<div class="tour" id="tour"><div class="tour-hole" id="tour-hole"></div><div class="tour-pop" id="tour-pop" role="dialog" aria-live="polite"></div></div>
 
 <script>
 const D = [
@@ -898,9 +913,9 @@ window.addEventListener('hashchange', ()=>{ const h=location.hash.slice(1); if(h
 function renderAcct(){
   const el = $('#acct');
   if(me){
-    el.innerHTML = `<span class="who">Hi, ${esc(me.name)}${isAdmin()?' <span class="tag-b">bride</span>':''}</span><div class="avatar" title="${esc(me.name)} (@${esc(me.username)})">${esc(me.name[0]||'?').toUpperCase()}</div><button class="pill" id="logout">Log out</button>`;
+    el.innerHTML = `<span class="who">Hi, ${esc(me.name)}${isAdmin()?' <span class="tag-b">bride</span>':''}</span><div class="avatar" title="${esc(me.name)} (@${esc(me.username)})">${esc(me.name[0]||'?').toUpperCase()}</div><button class="pill tourbtn" data-tour title="Take the tour">? Tour</button><button class="pill" id="logout">Log out</button>`;
   } else {
-    el.innerHTML = `<span class="who">Swiping as guest</span><button class="pill solid" id="openJoin">Log in / Sign up</button>`;
+    el.innerHTML = `<button class="pill tourbtn" data-tour title="Take the tour">? Tour</button><span class="who">Swiping as guest</span><button class="pill solid" id="openJoin">Log in / Sign up</button>`;
   }
 }
 let joinMode = 'signup';
@@ -1460,7 +1475,71 @@ setInterval(async ()=>{ if(cloud!=='on' || document.hidden) return; try{ const r
 renderQuick(); renderTable(); renderFilters(); renderDests(); renderDates(); renderAcct(); renderBanner();
 me = null;
 go((location.hash||'#overview').slice(1), false);
+if(!lsGet('bvTourDone', false)) setTimeout(()=>{ if(!document.querySelector('.modal-bg.on')) startTour(); }, 600);
 initCloud();
+
+// ---------- guided tour (works for guests, no account needed) ----------
+const TOUR = [
+  {tab:'overview', title:'Welcome to Bianca’s bach planner 👰‍♀️', text:'This quick tour shows you everything you can do here. It takes about a minute, and you don’t need an account.'},
+  {tab:'overview', el:'#swipe-hub .start-big', title:'Start swiping', text:'This is the main event. Swipe through activities, restaurants, shops and places to stay in all 7 destinations.'},
+  {tab:'overview', el:'#swipe-hub .hub-tiles', title:'Pick a category', text:'Jump into any category. The bars fill up as you go, so you always know what’s left.'},
+  {tab:'activities', el:'#deck .card.top', title:'Love it or pass', text:'Drag the card right if you love it, left if you’d pass. Tap the photo or “Visit website” to see the real place.'},
+  {tab:'activities', el:'.actions', title:'Or use the buttons', text:'♥ to love, ✕ to pass, ↺ to undo your last swipe. On a computer, the ← → arrow keys work too.'},
+  {tab:'activities', el:'#destFilter', title:'Focus on one destination', text:'Only care about Key West or Napa? Filter the deck to one place.'},
+  {tab:'activities', el:'#mini-tally', title:'Watch your favorites add up', text:'Every ♥ counts toward a destination, so you can see which trip you’re leaning toward.'},
+  {tab:'my-picks', el:'#tabs [data-tab="my-picks"]', title:'My Picks', text:'Everything you loved, grouped by destination, plus your top match. You can remove a pick anytime.'},
+  {tab:'overview', el:'#quick-sec .sec-head', title:'Meet the destinations', text:'Further down Home: each destination with a guide, a side-by-side scorecard, and which weekends work with only one day off.'},
+  {tab:'overview', el:'#acct', title:'Sign up (optional)', text:'Guests can swipe freely, but picks stay on this device. Create a quick account so your picks are saved and Bianca can see them on her Bride’s Dashboard.'},
+  {tab:'overview', title:'That’s it! 🥂', text:'Once Bianca picks the destination, the plan and the itinerary show up here for everyone. Now go swipe!', final:true},
+];
+let tourStep = -1;
+const tourOpen = () => tourStep >= 0;
+function startTour(){ tourStep = 0; $('#tour').classList.add('on'); showTourStep(); }
+function endTour(go2){
+  tourStep = -1; $('#tour').classList.remove('on'); lsSet('bvTourDone', true);
+  if(go2) go(go2);
+}
+function showTourStep(){
+  const s = TOUR[tourStep]; if(!s) return endTour();
+  if(currentTab !== s.tab) go(s.tab);
+  const pop = $('#tour-pop'), hole = $('#tour-hole');
+  pop.innerHTML = `<div class="tstep">${tourStep+1} of ${TOUR.length}</div><h4>${s.title}</h4><p>${s.text}</p>
+    <div class="tbtns">${tourStep ? '<button class="pill" id="tourBack">Back</button>' : '<button class="pill" id="tourSkip">Skip tour</button>'}
+    ${s.final ? '<button class="pill solid" id="tourGo">Start swiping ♥</button>' : `<button class="pill solid" id="tourNext">${tourStep ? 'Next' : 'Show me around'} →</button>`}</div>
+    <button class="tclose" id="tourClose" aria-label="Close tour">✕</button>`;
+  const el = s.el && document.querySelector(s.el);
+  if(!el){ hole.style.display='none'; pop.classList.add('center'); pop.style.top=pop.style.left=''; $('#tour').classList.add('dim'); return; }
+  $('#tour').classList.remove('dim'); pop.classList.remove('center'); hole.style.display='block';
+  el.scrollIntoView({block:'center', inline:'center', behavior:'instant'});
+  requestAnimationFrame(()=>placeTour(el));
+}
+function placeTour(el){
+  if(!tourOpen()) return;
+  const r = el.getBoundingClientRect(), pad = 8, hole = $('#tour-hole'), pop = $('#tour-pop');
+  const top = Math.max(r.top - pad, 4), h = Math.min(r.height + pad*2, innerHeight - 8);
+  Object.assign(hole.style, {top:top+'px', left:(r.left-pad)+'px', width:(r.width+pad*2)+'px', height:h+'px'});
+  const pw = Math.min(340, innerWidth - 24); pop.style.width = pw+'px';
+  const ph = pop.offsetHeight, below = top + h + 12, above = top - ph - 12;
+  let y = below + ph < innerHeight ? below : above > 0 ? above : innerHeight - ph - 12;
+  let x = Math.min(Math.max(r.left + r.width/2 - pw/2, 12), innerWidth - pw - 12);
+  pop.style.top = y+'px'; pop.style.left = x+'px';
+}
+addEventListener('resize', ()=>{ if(tourOpen()) showTourStep(); });
+document.addEventListener('click', e=>{
+  if(e.target.closest('[data-tour]')){ e.preventDefault(); startTour(); return; }
+  if(!tourOpen()) return;
+  if(e.target.closest('#tourNext')){ tourStep++; showTourStep(); }
+  else if(e.target.closest('#tourBack')){ tourStep--; showTourStep(); }
+  else if(e.target.closest('#tourSkip') || e.target.closest('#tourClose')) endTour();
+  else if(e.target.closest('#tourGo')) endTour(firstSwipeTab());
+}, true);
+document.addEventListener('keydown', e=>{
+  if(!tourOpen()) return;
+  e.stopImmediatePropagation(); e.preventDefault();
+  if(e.key==='Escape') endTour();
+  else if(e.key==='ArrowRight' || e.key==='Enter'){ if(TOUR[tourStep].final) endTour(firstSwipeTab()); else { tourStep++; showTourStep(); } }
+  else if(e.key==='ArrowLeft' && tourStep){ tourStep--; showTourStep(); }
+}, true);
 
 </script>
 </body>

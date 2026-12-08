@@ -284,6 +284,19 @@
   .lock{position:fixed;inset:0;background:var(--sky);z-index:200;display:none;align-items:center;justify-content:center;text-align:center;padding:30px}
   .lock.on{display:flex}
   .lock h2{font-family:var(--serif);font-size:44px;color:var(--navy);font-weight:500}
+  .tour{position:fixed;inset:0;z-index:160;display:none}
+  .tour.on{display:block}
+  .tour.dim{background:rgba(28,58,85,.55)}
+  .tour-hole{position:fixed;border-radius:18px;box-shadow:0 0 0 9999px rgba(28,58,85,.55);outline:3px solid var(--rose);transition:all .3s ease;pointer-events:none}
+  .tour.dim .tour-hole{display:none}
+  .tour-pop{position:fixed;background:var(--white);border-radius:20px;padding:20px 22px 18px;box-shadow:0 20px 50px rgba(28,58,85,.3);transition:top .3s ease,left .3s ease}
+  .tour-pop.center{top:50%!important;left:50%!important;transform:translate(-50%,-50%);width:min(400px,calc(100vw - 32px))!important;text-align:center;padding:30px 28px 24px}
+  .tour-pop .tstep{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--tide);font-weight:600}
+  .tour-pop h4{font-family:var(--serif);font-size:25px;font-weight:600;color:var(--navy);margin:6px 0 6px}
+  .tour-pop p{color:var(--muted);font-size:15px;line-height:1.5;margin:0}
+  .tour-pop .tbtns{display:flex;gap:8px;justify-content:space-between;margin-top:16px}
+  .tour-pop.center .tbtns{justify-content:center}
+  .tour-pop .tclose{position:absolute;top:10px;right:12px;border:0;background:none;font-size:16px;color:var(--muted);cursor:pointer}
   .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--navy);color:var(--white);padding:10px 20px;border-radius:999px;font-size:13.5px;transition:transform .3s;z-index:150}
   .toast.on{transform:translateX(-50%) translateY(0)}
 
@@ -329,6 +342,7 @@
         <span class="chip">Classy · Coastal · Champagne</span>
       </div>
       <div class="cta-row">
+        <button class="pill" data-tour>✨ Take the tour</button>
         <button class="pill" data-scroll="quick-sec">Meet the destinations</button>
         <button class="pill" data-scroll="compare">See the scorecard</button>
         <button class="pill" data-scroll="dates-sec">Pick a weekend</button>
@@ -467,6 +481,7 @@
   </div>
 </div>
 <div class="toast" id="toast"></div>
+<div class="tour" id="tour"><div class="tour-hole" id="tour-hole"></div><div class="tour-pop" id="tour-pop" role="dialog" aria-live="polite"></div></div>
 
 <script>
 /*DATA*/
