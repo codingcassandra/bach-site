@@ -50,7 +50,7 @@ const D = [
   fav:['Sunrise hot-air balloon ride', 'Calistoga mud baths', 'Bottega', 'Yountville', 'Carneros Resort and Spa'],
   hotels:[['Carneros Resort and Spa','private cottages among the vines'],['Solage, Auberge Collection','chic Calistoga resort with a great spa'],['Archer Hotel Napa','downtown with a rooftop bar'],['Andaz Napa','walkable downtown boutique'],['Auberge du Soleil','iconic hillside luxury']],
   airbnb:{text:'A pool-and-vineyard-view estate in Calistoga, St. Helena or Sonoma is the dream — many sleep 8–10. Check permit status; Napa County regulates short-term rentals.', q:'Calistoga--CA'},
-  dateFit:'Labor Day weekend is the move: ~5.5-hr flight plus a 3-hr time change, so starting Thursday and using the Monday holiday makes the trip worth it.',
+  dateFit:'Labor Day weekend is the move: ~5.5-hr flight plus a 3-hr time change, so flying in Thursday night plus the Monday holiday keeps this to 1 day off.',
   note:'Book a driver for winery days. Many tasting rooms are reservation-only and cap groups at 6–8, so book 4–8 weeks out.'
  },
  {

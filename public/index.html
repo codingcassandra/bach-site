@@ -422,7 +422,7 @@
 
   <section id="dates-sec">
     <div class="wrap">
-      <div class="sec-head"><h2>When to <em>go</em></h2><p>Most options below need one weekday off at most; the Labor Day top pick starts Thursday. Labor Day 2027 falls on Monday, September 6.</p><div class="rule"></div></div>
+      <div class="sec-head"><h2>When to <em>go</em></h2><p>Every option below needs one weekday off at most. Labor Day 2027 falls on Monday, September 6.</p><div class="rule"></div></div>
       <div class="wks" id="dates"></div>
       <div class="panel" style="margin-top:26px"><h3>Which weekends fit each destination</h3><p class="hint">How to make each place work with only one day off.</p><div id="datefit"></div></div>
     </div>
@@ -614,7 +614,7 @@ const D = [
   fav:['Sunrise hot-air balloon ride', 'Calistoga mud baths', 'Bottega', 'Yountville', 'Carneros Resort and Spa'],
   hotels:[['Carneros Resort and Spa','private cottages among the vines'],['Solage, Auberge Collection','chic Calistoga resort with a great spa'],['Archer Hotel Napa','downtown with a rooftop bar'],['Andaz Napa','walkable downtown boutique'],['Auberge du Soleil','iconic hillside luxury']],
   airbnb:{text:'A pool-and-vineyard-view estate in Calistoga, St. Helena or Sonoma is the dream — many sleep 8–10. Check permit status; Napa County regulates short-term rentals.', q:'Calistoga--CA'},
-  dateFit:'Labor Day weekend is the move: ~5.5-hr flight plus a 3-hr time change, so starting Thursday and using the Monday holiday makes the trip worth it.',
+  dateFit:'Labor Day weekend is the move: ~5.5-hr flight plus a 3-hr time change, so flying in Thursday night plus the Monday holiday keeps this to 1 day off.',
   note:'Book a driver for winery days. Many tasting rooms are reservation-only and cap groups at 6–8, so book 4–8 weeks out.'
  },
  {
@@ -1433,8 +1433,8 @@ function renderBanner(){
 
 // ---------- trip dates (Aug/Sep 2027) ----------
 const WEEKENDS = [
-  {id:'labor-day', label:'Labor Day weekend', dates:'Thu Sep 2 – Mon Sep 6, 2027', start:'2027-09-02', len:5, off:'2 days off (Thu, Fri)', nights:4, star:true,
-   note:'Labor Day (Mon Sep 6) is a holiday for work and school, so you get 5 days for 2. The best option for Napa and Nantucket. It’s also the busiest, priciest weekend, so book early.'},
+  {id:'labor-day', label:'Labor Day weekend', dates:'Thu Sep 2 – Mon Sep 6, 2027', start:'2027-09-02', len:5, off:'1 day off (Fri)', nights:4, star:true,
+   note:'Fly in Thursday night after work. Labor Day (Mon Sep 6) is a holiday for work and school, so you get 4 nights for just 1 day off. The best option for Napa and Nantucket. It’s also the busiest, priciest weekend, so book early.'},
   {id:'labor-day-sat', label:'Labor Day, no days off', dates:'Sat Sep 4 – Mon Sep 6, 2027', start:'2027-09-04', len:3, off:'0 days off', nights:2,
    note:'Fly out Saturday morning, home Monday evening. Works best for short flights: Charleston, the Keys, Boston, NYC.'},
   ...[['Aug 6 – Aug 8','Aug 5','2027-08-06'],['Aug 13 – Aug 15','Aug 12','2027-08-13'],['Aug 20 – Aug 22','Aug 19','2027-08-20'],['Aug 27 – Aug 29','Aug 26','2027-08-27'],
