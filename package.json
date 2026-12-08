@@ -2,7 +2,7 @@
   "name": "bianca-bach-trip",
   "version": "1.0.0",
   "private": true,
-  "description": "Bianca Velez bachelorette trip planner: destination guide, swipe voting, bride dashboard",
+  "description": "Bianca Parks bachelorette trip planner: destination guide, swipe voting, bride dashboard",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

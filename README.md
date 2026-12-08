@@ -1,6 +1,6 @@
 # Bianca's Bach Trip
 
-A destination guide and planner for Bianca Velez's bachelorette trip:
+A destination guide and planner for Bianca Parks's bachelorette trip:
 - An **Overview** with a destination guide, scorecard and "When to go" weekends (all need 1 day off at most).
 - **Swipe tabs** for Activities, Restaurants, Shopping and Airbnb/Hotels. Swipe right to love, left to pass, ↺ to go back. Tap a card to open the place's website.
 - **Optional accounts** so each girl's picks are saved and shared with the bride. Guests can swipe without signing up, but their picks stay on their own device.
