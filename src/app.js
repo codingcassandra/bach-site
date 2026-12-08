@@ -52,8 +52,9 @@ const lucky = q => 'https://duckduckgo.com/?q=' + encodeURIComponent('\\ ' + q);
 
 const ITEMS = [];
 D.forEach(d => {
-  const add = (tab, kind, icon, [title, desc], extra={}) => ITEMS.push({id:`${d.id}--${kind}--${slug(title)}`, tab, kind, icon, dest:d.id, title, desc, fav:(d.fav||[]).includes(title),
-    url: WEB[title] || lucky(`${title} ${d.name} ${d.state}`), official: !!WEB[title], ...extra});
+  const add = (tab, kind, icon, [title, desc], extra={}) => { const id = `${d.id}--${kind}--${slug(title)}`, P = PLACE[id] || {};
+    ITEMS.push({id, tab, kind, icon, dest:d.id, title, desc, fav:(d.fav||[]).includes(title), img:P.img, credit:P.credit,
+      url: P.url || WEB[title] || lucky(`${title} ${d.name} ${d.state}`), official: !!(P.url || WEB[title]), ...extra}); };
   d.classy.forEach(x=>add('activities','classy',ICONS.classy,x));
   d.night.forEach(x=>add('activities','night',ICONS.night,x));
   d.wine.forEach(x=>add('activities','wine',ICONS.wine,x));
@@ -242,7 +243,7 @@ function cardArt(dest){
 function cardHTML(i, cls){
   return `<div class="card ${cls}" data-id="${i.id}">
     <div class="stamp like">LOVE</div><div class="stamp nope">PASS</div>
-    <div class="art">${cardArt(i.dest)}<span class="destchip">${esc(DNAME[i.dest])}</span><span class="caticon">${i.icon}</span>${i.fav?'<span class="favchip">★ Bach favorite</span>':''}</div>
+    <div class="art">${i.img ? `<img class="photo" src="${i.img}" alt="" loading="lazy" draggable="false">${i.credit?`<span class="credit">Photo: ${esc(i.credit)}</span>`:''}` : cardArt(i.dest)}<span class="destchip">${esc(DNAME[i.dest])}</span><span class="caticon">${i.icon}</span>${i.fav?'<span class="favchip">★ Bach favorite</span>':''}</div>
     <div class="body">
       <div class="kind">${KIND_LABEL[i.kind]}</div>
       <h3>${esc(i.title)}</h3>

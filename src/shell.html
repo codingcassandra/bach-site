@@ -73,6 +73,10 @@
   .hub-tile .tcount{font-size:12px;color:var(--muted);letter-spacing:.5px}
   .hub-tile.done .tcount{color:var(--mint);font-weight:600}
   @media (max-width:760px){ .hub-tiles{grid-template-columns:repeat(2,1fr)} .start-big{font-size:17px;padding:17px 34px} }
+  .card .art img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+  .card .art:has(img.photo)::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,0) 40%,rgba(0,0,0,.28) 100%);pointer-events:none}
+  .card .art .destchip,.card .art .caticon,.card .art .favchip{z-index:1}
+  .card .art .credit{position:absolute;right:10px;bottom:6px;z-index:1;color:rgba(255,255,255,.85);font-size:9px;letter-spacing:.2px;max-width:60%;text-align:right;text-shadow:0 1px 2px rgba(0,0,0,.6)}
   .card .favchip{position:absolute;top:16px;left:18px;background:var(--rose);color:#fff;border-radius:999px;padding:5px 12px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
   .cta-row{display:flex;justify-content:center;gap:10px;margin-top:26px;flex-wrap:wrap}
   .waves{display:block;width:100%;height:80px;margin-top:30px}
@@ -179,7 +183,7 @@
   .card.top{cursor:grab}
   .card.drag{transition:none;cursor:grabbing}
   .card.under{transform:scale(.94) translateY(16px);opacity:.75}
-  .card .art{height:190px;position:relative;display:flex;align-items:flex-end;padding:18px 22px}
+  .card .art{height:250px;position:relative;display:flex;align-items:flex-end;padding:18px 22px}
   .card .art svg.bg{position:absolute;inset:0;width:100%;height:100%}
   .card .destchip{position:relative;background:rgba(255,255,255,.9);color:var(--navy);border-radius:999px;padding:6px 14px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
   .card .caticon{position:absolute;top:16px;right:18px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;font-size:22px}
