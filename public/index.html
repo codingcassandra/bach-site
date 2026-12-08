@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bianca's Bach Trip · Coastal Destination Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky:#EAF4FB; --mist:#D6EAF6; --sea:#A9CFE8; --tide:#6FA8D2; --deep:#2E5F86; --navy:#1C3A55;
+    --white:#FFFFFF; --sand:#F7F3EC; --ink:#22384C; --muted:#5E7689; --line:#D3E4F0; --rose:#D98C8C; --mint:#5DAE9B;
+    --serif:'Cormorant Garamond', Georgia, serif; --sans:'Jost', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--ink);background:var(--white);line-height:1.6}
+  a{color:var(--deep)}
+  button{font-family:var(--sans)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+  /* TOP BAR */
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .topbar .wrap{display:flex;align-items:center;gap:18px;height:64px}
+  .mono{font-family:var(--serif);font-size:24px;font-style:italic;color:var(--navy);white-space:nowrap}
+  .tabs{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{background:none;border:none;padding:8px 14px;border-radius:999px;font-size:12.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--navy);cursor:pointer;white-space:nowrap;font-weight:500}
+  .tab:hover{background:var(--sky)}
+  .tab.on{background:var(--navy);color:var(--white)}
+  .tab.bride{color:var(--deep)}
+  .tab.bride.on{color:var(--white)}
+  .acct{display:flex;align-items:center;gap:8px;white-space:nowrap}
+  .acct .who{font-size:13px;color:var(--muted)}
+  .pill{border:1px solid var(--sea);background:var(--white);color:var(--navy);padding:7px 14px;border-radius:999px;font-size:12px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;font-weight:500}
+  .pill:hover{background:var(--sky)}
+  .pill.solid{background:var(--navy);color:var(--white);border-color:var(--navy)}
+  .pill.solid:hover{background:var(--deep)}
+  .pill.danger{border-color:var(--rose);color:#A85454}
+  .pill.danger.arm{background:var(--rose);color:var(--white)}
+  .pill:disabled{opacity:.45;cursor:not-allowed}
+  .avatar{width:32px;height:32px;border-radius:50%;background:var(--sea);color:var(--navy);display:grid;place-items:center;font-weight:600;font-size:13px}
+
+  .banner{background:linear-gradient(90deg,var(--navy),var(--deep));color:var(--white);text-align:center;padding:12px 20px;font-family:var(--serif);font-size:22px;font-style:italic}
+  .banner b{font-style:normal;font-weight:600}
+  .view{display:none}
+  .view.on{display:block}
+
+  /* HERO */
+  .hero{position:relative;background:linear-gradient(180deg,var(--mist) 0%,var(--sky) 60%,var(--white) 100%);overflow:hidden}
+  .hero-inner{text-align:center;padding:70px 0 30px}
+  .eyebrow{font-size:12px;letter-spacing:5px;text-transform:uppercase;color:var(--deep);font-weight:500}
+  .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(46px,8vw,96px);line-height:1;color:var(--navy);margin:18px 0 10px}
+  .hero h1 em{font-style:italic;color:var(--tide)}
+  .hero p.lede{max-width:640px;margin:0 auto;color:var(--muted);font-size:18px;font-weight:300}
+  .chips{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:28px}
+  .chip{background:var(--white);border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:13px;color:var(--navy)}
+  .cta-row{display:flex;justify-content:center;gap:10px;margin-top:26px;flex-wrap:wrap}
+  .waves{display:block;width:100%;height:80px;margin-top:30px}
+  .stripe{height:14px;background:repeating-linear-gradient(90deg,var(--sea) 0 28px,var(--white) 28px 56px)}
+
+  section{padding:76px 0}
+  .sec-head{text-align:center;margin-bottom:40px}
+  .sec-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,5vw,52px);color:var(--navy);line-height:1.1}
+  .sec-head h2 em{color:var(--tide)}
+  .sec-head p{color:var(--muted);max-width:660px;margin:12px auto 0}
+  .rule{width:60px;height:2px;background:var(--sea);margin:18px auto 0}
+  .bg-sky{background:var(--sky)}
+
+  .grid7{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+  .qcard{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .2s, box-shadow .2s;cursor:pointer}
+  .qcard:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(46,95,134,.12)}
+  .qcard h3{font-family:var(--serif);font-size:28px;font-weight:600;color:var(--navy);line-height:1.1}
+  .qcard .tag{color:var(--muted);font-style:italic;font-family:var(--serif);font-size:17px;margin:2px 0 14px}
+  .qrow{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-top:1px dashed var(--line)}
+  .qrow span:first-child{color:var(--muted)}
+  .qrow span:last-child{font-weight:500;color:var(--navy);text-align:right}
+
+  .tablewrap{overflow-x:auto;background:var(--white);border-radius:20px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(46,95,134,.07)}
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:13px 16px;text-align:left;font-size:14px;border-bottom:1px solid var(--line);vertical-align:middle}
+  thead th{background:var(--navy);color:var(--white);font-weight:500;letter-spacing:1.5px;text-transform:uppercase;font-size:11.5px}
+  thead th button{all:unset;cursor:pointer}
+  tbody tr:hover{background:#F5FAFD}
+  td.dest{font-family:var(--serif);font-size:21px;font-weight:600;color:var(--navy);white-space:nowrap}
+  #tbl{min-width:900px}
+  .dots{display:inline-flex;gap:4px}
+  .dots i{width:10px;height:10px;border-radius:50%;background:var(--line);display:inline-block}
+  .dots i.f{background:var(--tide)}
+  .total{font-weight:600;color:var(--deep);font-size:16px}
+  .legend{font-size:12.5px;color:var(--muted);margin-top:14px;text-align:center}
+
+  .filters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:30px;position:sticky;top:64px;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);padding:12px 0}
+  .fbtn{border:1px solid var(--sea);background:var(--white);color:var(--navy);padding:8px 18px;border-radius:999px;font-size:12.5px;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+  .fbtn:hover{background:var(--sky)}
+  .fbtn.on{background:var(--navy);color:var(--white);border-color:var(--navy)}
+  .dest-sec{border-top:1px solid var(--line);padding:64px 0}
+  .dest-sec:nth-child(even){background:linear-gradient(180deg,var(--white),var(--sky))}
+  .dhead{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;margin-bottom:30px}
+  .dhead .num{font-family:var(--serif);font-style:italic;color:var(--tide);font-size:20px}
+  .dhead h2{font-family:var(--serif);font-weight:500;font-size:clamp(40px,6vw,64px);color:var(--navy);line-height:1}
+  .dhead .vibe{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--deep);margin-top:6px}
+  .dhead p{color:var(--muted);margin-top:12px}
+  .facts{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px 22px}
+  .facts div{display:flex;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .facts div:last-child{border:none}
+  .facts b{min-width:108px;color:var(--navy);font-weight:500;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;padding-top:2px}
+  .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+  .cat{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+  .cat h4{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--deep);font-weight:600;margin-bottom:12px}
+  .bub{width:30px;height:30px;border-radius:50%;background:var(--sky);display:grid;place-items:center;font-size:15px}
+  .cat ul{list-style:none}
+  .cat li{padding:8px 0;border-top:1px solid #EEF5FA;font-size:14.5px}
+  .cat li:first-child{border-top:none}
+  .cat li strong{color:var(--navy);font-weight:500}
+  .cat li span{color:var(--muted)}
+  .cat.stay{grid-column:1/-1;background:linear-gradient(135deg,var(--navy),var(--deep));color:var(--white);border:none}
+  .cat.stay h4{color:var(--sea)}
+  .cat.stay .bub{background:rgba(255,255,255,.12)}
+  .staygrid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .cat.stay li{border-top:1px solid rgba(255,255,255,.12)}
+  .cat.stay li strong{color:var(--white)}
+  .cat.stay li span{color:#C8DDEC}
+  .cat.stay li a{color:var(--sea)}
+  .sub{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--sea);margin-bottom:6px;font-weight:600}
+  .btn{display:inline-block;margin-top:14px;background:var(--white);color:var(--navy);text-decoration:none;padding:10px 20px;border-radius:999px;font-size:12.5px;letter-spacing:1.5px;text-transform:uppercase;font-weight:500}
+  .btn:hover{background:var(--sea)}
+  .note{margin-top:18px;background:var(--sand);border-left:3px solid var(--tide);padding:14px 18px;border-radius:0 12px 12px 0;font-size:14px}
+  .hide{display:none!important}
+  .tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+  .tip{background:var(--white);border-radius:18px;padding:24px;border:1px solid var(--line)}
+  .tip h5{font-family:var(--serif);font-size:23px;color:var(--navy);font-weight:600;margin-bottom:6px}
+  .tip p{font-size:14.5px;color:var(--muted)}
+
+  .wks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+  .wk{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+  .wk.star{background:linear-gradient(135deg,var(--navy),var(--deep));color:#fff;border:none;grid-column:span 2}
+  .wk .wk-l{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--tide);font-weight:600}
+  .wk.star .wk-l{color:var(--sea)}
+  .wk .wk-d{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--navy);line-height:1.15;margin:4px 0}
+  .wk.star .wk-d{color:#fff;font-size:30px}
+  .wk .wk-off{font-size:13px;font-weight:500;color:var(--deep)}
+  .wk.star .wk-off{color:var(--sea)}
+  .wk p{font-size:13.5px;color:var(--muted);margin-top:8px}
+  .wk.star p{color:#C8DDEC}
+  .wk.star .tag-b{float:right;margin:0}
+  @media (max-width:560px){ .wk.star{grid-column:auto} }
+
+  /* SWIPE */
+  .swipe-page{padding:44px 0 80px;background:linear-gradient(180deg,var(--sky),var(--white) 70%);min-height:calc(100vh - 64px)}
+  .swipe-head{text-align:center;margin-bottom:22px}
+  .swipe-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,5vw,48px);color:var(--navy);line-height:1.1}
+  .swipe-head h2 em{color:var(--tide)}
+  .swipe-head p{color:var(--muted);font-size:14.5px;margin-top:6px}
+  .deck-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+  select{font-family:var(--sans);border:1px solid var(--sea);border-radius:999px;padding:8px 14px;color:var(--navy);background:var(--white);font-size:13px}
+  .progress{font-size:12.5px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+  .deck{position:relative;width:min(380px,92vw);height:500px;margin:0 auto}
+  .card{position:absolute;inset:0;border-radius:26px;background:var(--white);box-shadow:0 18px 44px rgba(28,58,85,.16);overflow:hidden;touch-action:none;user-select:none;display:flex;flex-direction:column;transition:transform .35s ease, opacity .35s ease}
+  .card.top{cursor:grab}
+  .card.drag{transition:none;cursor:grabbing}
+  .card.under{transform:scale(.94) translateY(16px);opacity:.75}
+  .card .art{height:190px;position:relative;display:flex;align-items:flex-end;padding:18px 22px}
+  .card .art svg.bg{position:absolute;inset:0;width:100%;height:100%}
+  .card .destchip{position:relative;background:rgba(255,255,255,.9);color:var(--navy);border-radius:999px;padding:6px 14px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
+  .card .caticon{position:absolute;top:16px;right:18px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;font-size:22px}
+  .card .body{padding:20px 24px;flex:1;display:flex;flex-direction:column}
+  .card .kind{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--tide);font-weight:600}
+  .card h3{font-family:var(--serif);font-weight:600;font-size:31px;line-height:1.08;color:var(--navy);margin:6px 0 10px}
+  .card p{color:var(--muted);font-size:15px}
+  .card .site{display:inline-block;margin:10px 0 12px;font-size:13px;font-weight:500;color:var(--deep);background:var(--sky);padding:6px 14px;border-radius:999px;text-decoration:none;align-self:flex-start}
+  .card .site:hover{background:var(--mist)}
+  .card .foot{margin-top:auto;font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+  .card .foot a{color:var(--deep)}
+  .stamp{position:absolute;top:28px;padding:6px 14px;border:3px solid;border-radius:10px;font-weight:700;letter-spacing:3px;font-size:22px;opacity:0;transform:rotate(-12deg);z-index:3;background:rgba(255,255,255,.85)}
+  .stamp.like{left:22px;color:var(--mint);border-color:var(--mint)}
+  .stamp.nope{right:22px;color:var(--rose);border-color:var(--rose);transform:rotate(12deg)}
+  .actions{display:flex;justify-content:center;gap:22px;margin-top:26px;align-items:center}
+  .act{width:64px;height:64px;border-radius:50%;border:none;background:var(--white);box-shadow:0 8px 22px rgba(28,58,85,.14);cursor:pointer;font-size:26px;display:grid;place-items:center;transition:transform .15s}
+  .act:hover{transform:scale(1.08)}
+  .act:disabled{opacity:.35;cursor:not-allowed;transform:none}
+  .act.small{width:48px;height:48px;font-size:19px;color:var(--deep)}
+  .act.no{color:var(--rose)} .act.yes{color:var(--mint)}
+  .act-label{font-size:11px;text-align:center;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:6px}
+  .act-wrap{display:flex;flex-direction:column;align-items:center}
+  .keyhint{text-align:center;color:var(--muted);font-size:12px;margin-top:14px}
+  .empty{position:absolute;inset:0;border:2px dashed var(--sea);border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;background:rgba(255,255,255,.7)}
+  .empty h3{font-family:var(--serif);font-size:32px;color:var(--navy);font-weight:500}
+  .empty p{color:var(--muted);margin:8px 0 16px}
+  .mini-tally{max-width:560px;margin:30px auto 0;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:16px 20px}
+  .mini-tally h6{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--deep);margin-bottom:8px}
+
+  /* BARS */
+  .bar-row{display:grid;grid-template-columns:130px 1fr 60px;gap:12px;align-items:center;padding:5px 0;font-size:14px}
+  .bar-row .lbl{color:var(--navy);font-weight:500}
+  .bar{height:12px;background:var(--sky);border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sea),var(--tide));border-radius:999px}
+  .bar-row .val{text-align:right;color:var(--muted);font-size:13px}
+
+  /* PANELS */
+  .panel{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:24px 26px;margin-bottom:20px}
+  .panel h3{font-family:var(--serif);font-size:28px;font-weight:600;color:var(--navy);line-height:1.1}
+  .panel .hint{color:var(--muted);font-size:13.5px;margin:4px 0 16px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .statrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:20px}
+  .stat{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+  .stat .n{font-family:var(--serif);font-size:40px;font-weight:600;color:var(--navy);line-height:1}
+  .stat .l{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:6px}
+  .picklist{list-style:none}
+  .picklist li{padding:7px 0;border-top:1px solid #EEF5FA;font-size:14px;display:flex;gap:10px;justify-content:space-between;align-items:center}
+  .picklist li:first-child{border:none}
+  .picklist small{color:var(--muted)}
+  .x{background:none;border:none;color:var(--muted);cursor:pointer;font-size:12px;text-decoration:underline}
+  .heat td{text-align:center;font-size:13px;font-weight:500}
+  .heat td:first-child{text-align:left}
+  .heat th{text-align:center}
+  .heat th:first-child{text-align:left}
+  .tag-b{display:inline-block;background:var(--sky);color:var(--deep);border-radius:999px;padding:2px 10px;font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:600;margin-left:6px}
+  .choose-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+  .choose{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--white);text-align:left;cursor:pointer;transition:.2s}
+  .choose:hover{border-color:var(--tide);background:var(--sky)}
+  .choose.picked{background:var(--navy);color:var(--white);border-color:var(--navy)}
+  .choose b{font-family:var(--serif);font-size:22px;display:block;line-height:1.1}
+  .choose small{opacity:.75}
+  .cloudnote{max-width:760px;margin:0 auto 22px;background:var(--sand);border-radius:14px;padding:12px 18px;font-size:13.5px;color:var(--ink);text-align:center}
+
+  /* ITINERARY */
+  .stay-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--sky);border-radius:14px;padding:12px 16px;margin-bottom:16px}
+  .stay-row b{color:var(--navy);font-weight:500}
+  .itin-grid{display:grid;grid-template-columns:150px repeat(var(--days),minmax(170px,1fr));gap:8px;overflow-x:auto;padding-bottom:6px}
+  .itin-corner{}
+  .itin-day{background:var(--navy);color:#fff;border-radius:12px;padding:10px 12px;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:600}
+  .itin-day span{display:block;font-family:var(--serif);font-size:18px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--sea)}
+  .itin-slot{display:flex;align-items:center;font-size:13px;font-weight:500;color:var(--navy)}
+  .itin-cell{background:var(--white);border:1.5px dashed var(--sea);border-radius:12px;padding:6px;min-height:52px;display:flex;align-items:center}
+  .itin-cell.filled{border-style:solid;border-color:var(--tide);background:var(--sky)}
+  .itin-cell select,.stay-row select{width:100%;border:none;background:transparent;border-radius:8px;padding:6px;font-size:13px;color:var(--navy);cursor:pointer}
+  .stay-row select{width:auto;min-width:260px;background:#fff;border:1px solid var(--sea);border-radius:999px;padding:8px 12px}
+  .custom-edit{display:flex;gap:6px;width:100%}
+  .custom-edit input{flex:1;min-width:0;border:1px solid var(--sea);border-radius:8px;padding:6px 8px;font-family:var(--sans);font-size:13px}
+  .custom-edit .pill{padding:5px 10px}
+  .itin-days{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+  .day-list{list-style:none;margin-top:10px}
+  .day-list li{display:grid;grid-template-columns:1fr;padding:9px 0;border-top:1px solid #EEF5FA}
+  .day-list .when{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--tide);font-weight:600}
+  .day-list .what{font-size:15px;color:var(--navy)}
+  .day-list a{color:var(--navy);text-decoration-color:var(--sea)}
+  .stay-card{background:linear-gradient(135deg,var(--navy),var(--deep));border:none;color:#fff;text-align:center}
+  .stay-card h3, .stay-card a{color:#fff}
+  @media (max-width:820px){ .itin-grid{grid-template-columns:110px repeat(var(--days),minmax(150px,1fr))} }
+
+  /* MODAL */
+  .modal-bg{position:fixed;inset:0;background:rgba(28,58,85,.45);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+  .modal-bg.on{display:flex}
+  .modal{background:var(--white);border-radius:24px;max-width:440px;width:100%;padding:32px;box-shadow:0 30px 80px rgba(0,0,0,.25)}
+  .modal h3{font-family:var(--serif);font-size:34px;color:var(--navy);font-weight:500;line-height:1.1}
+  .modal p{color:var(--muted);font-size:14.5px;margin:8px 0 18px}
+  .modal input{width:100%;border:1px solid var(--sea);border-radius:12px;padding:12px 14px;font-size:16px;font-family:var(--sans);color:var(--navy)}
+  .modal .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+  .modal .err{color:#A85454;font-size:13px;margin-top:10px}
+  .lock{position:fixed;inset:0;background:var(--sky);z-index:200;display:none;align-items:center;justify-content:center;text-align:center;padding:30px}
+  .lock.on{display:flex}
+  .lock h2{font-family:var(--serif);font-size:44px;color:var(--navy);font-weight:500}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--navy);color:var(--white);padding:10px 20px;border-radius:999px;font-size:13.5px;transition:transform .3s;z-index:150}
+  .toast.on{transform:translateX(-50%) translateY(0)}
+
+  footer{background:var(--navy);color:#C8DDEC;text-align:center;padding:46px 20px 40px;font-size:13px}
+  footer .mono{color:var(--white);font-size:30px;display:block;margin-bottom:8px}
+
+  @media (max-width:820px){
+    .dhead,.staygrid,.grid2{grid-template-columns:1fr}
+    .topbar .wrap{gap:6px 10px;padding:8px 12px;height:auto;flex-wrap:wrap}
+    .tabs{order:3;flex-basis:100%}
+    .acct{margin-left:auto}
+    .filters{top:100px}
+    .mono{font-size:20px}
+    .acct .who{display:none}
+    section{padding:56px 0}
+    .bar-row{grid-template-columns:96px 1fr 48px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="mono">B · V</div>
+    <nav class="tabs" id="tabs"></nav>
+    <div class="acct" id="acct"></div>
+  </div>
+</div>
+<div id="banner"></div>
+
+<!-- OVERVIEW -->
+<div class="view" id="view-overview">
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <div class="eyebrow">The Bachelorette of</div>
+      <h1>Bianca <em>Velez</em></h1>
+      <p class="lede">Seven coastal &amp; wine-country contenders for one unforgettable girls' trip. Browse the guides, then swipe through activities, restaurants, shopping and stays — the bride sees what everyone loves.</p>
+      <div class="chips">
+        <span class="chip">6 – 8 girls</span>
+        <span class="chip">Aug / Sep 2027 · 1 day off max</span>
+        <span class="chip">Flying from Orlando (MCO)</span>
+        <span class="chip">Classy · Coastal · Champagne</span>
+      </div>
+      <div class="cta-row">
+        <button class="pill solid" data-tab="activities">Start swiping →</button>
+        <button class="pill" data-scroll="compare">See the scorecard</button>
+        <button class="pill" data-scroll="dates-sec">Pick a weekend</button>
+      </div>
+    </div>
+    <svg class="waves" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,40 C180,80 360,0 540,30 C720,60 900,10 1080,35 C1260,60 1350,30 1440,40 L1440,90 L0,90 Z" fill="#FFFFFF" opacity=".55"/>
+      <path d="M0,60 C200,30 380,90 600,60 C820,30 1000,85 1200,60 C1320,45 1400,55 1440,58 L1440,90 L0,90 Z" fill="#FFFFFF"/>
+    </svg>
+  </header>
+  <div class="stripe"></div>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><h2>The <em>contenders</em></h2><p>Tap a card to jump to its full guide.</p><div class="rule"></div></div>
+      <div class="grid7" id="quick"></div>
+    </div>
+  </section>
+
+  <section id="compare" class="bg-sky">
+    <div class="wrap">
+      <div class="sec-head"><h2>Side-by-side <em>scorecard</em></h2><p>Each destination rated 1–5 on the bride's wish list. Click a column header to sort.</p><div class="rule"></div></div>
+      <div class="tablewrap"><table id="tbl"></table></div>
+      <p class="legend">Scores are our planning judgment for a classy 6–8 person group in Aug/Sep, not an official ranking. "Getting there" = ease from Orlando. Cost: $ = easiest on the wallet, $$$$ = splurge.</p>
+    </div>
+  </section>
+
+  <section id="dates-sec">
+    <div class="wrap">
+      <div class="sec-head"><h2>When to <em>go</em></h2><p>Every option below needs one weekday off at most. Labor Day 2027 falls on Monday, September 6.</p><div class="rule"></div></div>
+      <div class="wks" id="dates"></div>
+      <div class="panel" style="margin-top:26px"><h3>Which weekends fit each destination</h3><p class="hint">How to make each place work with only one day off.</p><div id="datefit"></div></div>
+    </div>
+  </section>
+
+  <section id="guides" style="padding-bottom:0">
+    <div class="wrap"><div class="sec-head"><h2>The full <em>guides</em></h2><p>Filter every destination by what you care about most.</p><div class="rule"></div></div></div>
+    <div class="wrap"><div class="filters" id="filters"></div></div>
+    <div id="dests"></div>
+  </section>
+
+  <section class="bg-sky">
+    <div class="wrap">
+      <div class="sec-head"><h2>Planning <em>notes</em></h2><div class="rule"></div></div>
+      <div class="tips">
+        <div class="tip"><h5>Hurricane season</h5><p>August–September is peak Atlantic hurricane season. Charleston and the Keys are lovely but carry the most weather risk — buy travel insurance and favor refundable rates.</p></div>
+        <div class="tip"><h5>The September sweet spot</h5><p>After Labor Day, Nantucket and Cape Cod get quieter and cheaper while the water is still warm. Napa is in harvest season — the prettiest time in wine country.</p></div>
+        <div class="tip"><h5>Book the big house early</h5><p>For 6–8 people, a whole-home rental usually beats hotel rooms on price and togetherness. Island and wine-country homes often require 3–7 night minimums in summer.</p></div>
+        <div class="tip"><h5>Group-size limits</h5><p>Many Napa wineries and upscale restaurants cap reservations at 6–8 guests. Book tastings and the "big dinner" 4–8 weeks ahead, and ask about private rooms.</p></div>
+        <div class="tip"><h5>NYC &amp; Boston rentals</h5><p>New York's short-term rental law effectively rules out whole-apartment Airbnbs under 30 days, and Boston restricts them too. Plan on hotel rooms or suites in those cities.</p></div>
+        <div class="tip"><h5>Hire a driver</h5><p>For Napa, Cape Cod and Charleston's islands, a private Sprinter van keeps everyone together and nobody has to skip the wine.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- SWIPE VIEWS -->
+<div class="view" id="view-swipe">
+  <div class="swipe-page">
+    <div class="wrap">
+      <div class="swipe-head"><h2 id="swipe-title"></h2><p id="swipe-sub"></p></div>
+      <div class="cloudnote hide" id="swipe-cloudnote"></div>
+      <div class="deck-controls">
+        <select id="destFilter"></select>
+        <span class="progress" id="progress"></span>
+      </div>
+      <div class="deck" id="deck"></div>
+      <div class="actions">
+        <div class="act-wrap"><button class="act small" id="btn-back" title="Go back (Backspace)">↺</button><div class="act-label">Back</div></div>
+        <div class="act-wrap"><button class="act no" id="btn-no" title="Not for me (←)">✕</button><div class="act-label">Pass</div></div>
+        <div class="act-wrap"><button class="act yes" id="btn-yes" title="Love it (→)">♥</button><div class="act-label">Love</div></div>
+      </div>
+      <div class="keyhint">Swipe the card or tap ✕ / ♥. Tap the card itself to open its website and menu. Keyboard: ← → to vote, Backspace to go back, Enter to open.</div>
+      <div class="mini-tally" id="mini-tally"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MY PICKS -->
+<div class="view" id="view-picks">
+  <section style="padding-top:50px">
+    <div class="wrap">
+      <div class="sec-head"><h2>My <em>picks</em></h2><p id="picks-sub"></p><div class="rule"></div></div>
+      <div class="cloudnote hide" id="picks-cloudnote"></div>
+      <div id="picks"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ITINERARY -->
+<div class="view" id="view-itinerary">
+  <section style="padding-top:50px">
+    <div class="wrap">
+      <div class="sec-head"><h2>The <em>itinerary</em></h2><p id="itin-sub"></p><div class="rule"></div></div>
+      <div id="itin"></div>
+    </div>
+  </section>
+</div>
+
+<!-- BRIDE DASHBOARD -->
+<div class="view" id="view-bride">
+  <section style="padding-top:50px">
+    <div class="wrap">
+      <div class="sec-head"><h2>The bride's <em>dashboard</em></h2><p>Everything the girls swiped, in one place. Only Bianca can see this.</p><div class="rule"></div></div>
+      <div id="bride"></div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <span class="mono">Cheers to Bianca</span>
+  Flight times, prices and availability change — confirm details directly with airlines, hotels and hosts before booking.
+</footer>
+
+<div class="modal-bg" id="joinModal">
+  <div class="modal">
+    <h3 id="joinTitle">Save my picks</h3>
+    <p id="joinIntro"></p>
+    <div id="joinNameRow"><input id="joinName" maxlength="40" placeholder="Your first name" autocomplete="given-name" style="margin-bottom:10px"></div>
+    <input id="joinUser" maxlength="30" placeholder="Username (e.g. sofia.r)" autocomplete="username" autocapitalize="none" style="margin-bottom:10px">
+    <input id="joinPass" type="password" maxlength="100" placeholder="Password (6+ characters)">
+    <div id="joinSwitch" style="font-size:13.5px;color:var(--muted);margin-top:12px"></div>
+    <div class="err" id="joinErr"></div>
+    <div class="row">
+      <button class="pill" id="joinCancel">Stay a guest</button>
+      <button class="pill solid" id="joinGo">Create account</button>
+    </div>
+  </div>
+</div>
+
+<div class="lock" id="lock">
+  <div>
+    <div class="mono" style="font-size:34px;margin-bottom:10px">B · V</div>
+    <h2>Your access has been removed</h2>
+    <p style="color:var(--muted);max-width:420px;margin:10px auto 0">The bride has removed your access to this trip page. If you think this was a mistake, reach out to Bianca directly.</p>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const D = [
+ {
+  id:'nantucket', name:'Nantucket', state:'Massachusetts', vibe:'Cobblestones, hydrangeas & old-money polish',
+  intro:'The most "classy coastal" of the bunch — grey-shingled cottages, sunset sails and oyster bars on the wharf. Gorgeous, walkable, and the priciest option.',
+  flight:'No nonstop — connect via Boston (BOS) to ACK, or fly to Boston and take the Hyannis fast ferry', fltShort:'1 stop + flight/ferry',
+  time:'~5–6 hrs door to door', cost:'$$$$', weather:'Warm, breezy mid-70s–80s; ocean warmest in Aug',
+  scores:{classy:5, wine:3, shop:5, spa:4, dine:5, travel:2},
+  classy:[['Sunset sail on Nantucket Sound','charter a private sailboat for the group with champagne'],['Brant Point Lighthouse','the photo-op of the trip, especially in matching white'],['Bike to ’Sconset','cruise past rose-covered cottages and walk the Bluff Walk'],['Whaling Museum','a quick dose of island history with a rooftop harbor view']],
+  wine:[['Cisco Brewers / Nantucket Vineyard / Triple Eight','the island’s famous outdoor sipping spot with wine, beer and spirits'],['Champagne at Cru','oysters and bubbles on Straight Wharf'],['Wine flight at The Chanticleer','one of the island’s legendary wine lists']],
+  shop:[['Main Street & Centre Street','boutiques, jewelers and home-goods shops'],['Murray’s Toggery Shop','home of the original "Nantucket Reds"'],['Nantucket Looms','woven throws and coastal home pieces'],['Old South Wharf shacks','tiny galleries and artisan studios']],
+  spa:[['Hotel spas at White Elephant & The Wauwinet','book group massages early in season'],['In-house massage','mobile therapists can come to your rental for side-by-side treatments'],['Yoga on the beach','book a private class for the morning after']],
+  dine:[['Cru','THE bach-trip dinner: oysters, rosé and harbor views'],['The Chanticleer','romantic French fine dining in ’Sconset'],['Galley Beach','toes-in-the-sand sunset dinner'],['Straight Wharf Restaurant','classic island seafood on the water'],['The Nautilus','shareable global small plates']],
+  hotels:[['The Nantucket Hotel & Resort','in town, pools, family-of-friends friendly suites'],['White Elephant','harborfront luxury with an on-site spa'],['Greydon House','chic boutique in the historic district'],['76 Main','sea-captain’s house turned boutique inn'],['The Wauwinet','secluded luxury between bay and ocean']],
+  airbnb:{text:'A 4–5 bedroom in-town cottage or a ’Sconset beach house. Expect 3–7 night minimums in summer; local agencies (Fisher, Great Point, Lee) also list vetted homes.', q:'Nantucket--MA'},
+  dateFit:'Best on Labor Day weekend (Fri–Mon). The Boston connection eats travel time, so a regular weekend means taking Friday off and flying out first thing.',
+  note:'Easiest routing from Orlando: nonstop MCO → BOS, then a 40-min hop to ACK. September (after Labor Day) is quieter and cheaper.'
+ },
+ {
+  id:'capecod', name:'Cape Cod', state:'Massachusetts', vibe:'Breezy New England beach-house charm',
+  intro:'Nantucket’s easier, more affordable cousin. Rent a big shingled house in Chatham or Harwich and day-trip to lighthouses, vineyards and lobster shacks.',
+  flight:'Nonstop MCO → Boston (BOS) or Providence (PVD), then a ~1.5–2 hr drive', fltShort:'Nonstop + drive',
+  time:'~5 hrs door to door', cost:'$$$', weather:'Low–mid 80s in Aug; perfect, uncrowded 70s in Sep',
+  scores:{classy:4, wine:3, shop:4, spa:4, dine:4, travel:3},
+  classy:[['Chatham Lighthouse & seal tour','boat out to spot seals off Monomoy'],['Sunset cocktails at Chatham Bars Inn','the Cape’s grande-dame resort, open to visitors'],['Whale watch from Provincetown','one of the best on the East Coast'],['Wellfleet art galleries','stroll Main Street then hit the beach']],
+  wine:[['Truro Vineyards','vineyard + South Hollow Spirits rum tasting in one stop'],['Cape Cod Winery (Falmouth)','relaxed tastings among the vines'],['Wine on the deck at The Pearl, Wellfleet','harbor-view sunset sipping']],
+  shop:[['Chatham Main Street','the Cape’s prettiest boutique strip'],['Commercial Street, Provincetown','quirky boutiques & galleries'],['Hyannis Main Street','easy browsing near the harbor'],['Wellfleet & Orleans','antiques and local artisan shops']],
+  spa:[['Chatham Bars Inn Spa','oceanfront treatment rooms'],['Wequassett Resort spa (Harwich)','luxe and serene on Pleasant Bay'],['Ocean Edge Resort (Brewster)','resort spa with pools — easy group booking']],
+  dine:[['Mac’s Shack, Wellfleet','fresh sushi and seafood with a lively vibe'],['The Pearl, Wellfleet','upstairs harbor views'],['STARS at Chatham Bars Inn','dress up for an oceanview dinner'],['The Naked Oyster, Hyannis','raw bar + bistro'],['Lobster Pot, Provincetown','a classic lobster dinner']],
+  hotels:[['Chatham Bars Inn','iconic oceanfront luxury'],['Wequassett Resort and Golf Club','upscale waterfront cottages in Harwich'],['Ocean Edge Resort & Golf Club','Brewster resort, great for groups'],['The Chatham Inn','intimate, walkable to Main Street']],
+  airbnb:{text:'Best value of the New England options — 4–6 bedroom beach houses in Chatham, Harwich or Dennis often sleep 8+ with a pool or water views.', q:'Chatham--MA'},
+  dateFit:'Labor Day weekend, or any Fri–Sun with Friday off. Fly into Boston early Friday to beat the summer bridge traffic onto the Cape.',
+  note:'Fly into Boston for the most nonstop choices from Orlando, rent one big SUV or hire a van, and base in the Mid/Lower Cape.'
+ },
+ {
+  id:'napa', name:'Napa Valley', state:'California', vibe:'Vineyard views, mud baths & long lunches',
+  intro:'The wine-lover’s pick. Late August–September is harvest ("crush") season — golden vines, perfect weather and the valley at its most beautiful.',
+  flight:'Nonstop MCO → Santa Rosa (STS) on Southwest, or nonstop to SFO/OAK then a ~1–1.5 hr drive', fltShort:'Nonstop (~5.5 hrs)',
+  time:'~7–8 hrs door to door', cost:'$$$$', weather:'Sunny days in the 80s–90s, cool evenings — no humidity',
+  scores:{classy:5, wine:5, shop:4, spa:5, dine:5, travel:2},
+  classy:[['Sunrise hot-air balloon ride','float over the vineyards, followed by brunch'],['Napa Valley Wine Train','gourmet dining aboard vintage rail cars'],['Oxbow Public Market','grazing, oysters and local bites in downtown Napa'],['Private chef dinner at your rental','a long-table harvest dinner under string lights']],
+  wine:[['Domaine Carneros','sparkling wine on a château terrace — made for a bach group'],['Schramsberg','historic sparkling-wine cave tours'],['Castello di Amorosa','a 13th-century-style Tuscan castle winery'],['Frog’s Leap or Stags’ Leap','classic Napa Cabernet, gorgeous grounds']],
+  shop:[['Yountville','tiny, walkable town of boutiques and bakeries'],['Main Street, St. Helena','upscale home, fashion and wine shops'],['First Street & Napa riverfront','downtown boutiques and tasting rooms']],
+  spa:[['Calistoga mud baths','group volcanic-ash mud baths at Indian Springs or Dr. Wilkinson’s'],['Spa Solage (Calistoga)','signature mud-bath ritual and bathhouse'],['The Spa at Carneros Resort','vineyard-view massages and outdoor pools'],['Auberge du Soleil spa','the ultimate splurge']],
+  dine:[['Bouchon (Yountville)','Thomas Keller’s French bistro'],['Bottega','Michael Chiarello’s Italian, festive for groups'],['Auberge du Soleil terrace','sunset rosé with a valley view'],['Mustards Grill','a beloved Napa classic'],['Press (St. Helena)','dress-up steak dinner with a big wine list']],
+  hotels:[['Carneros Resort and Spa','private cottages among the vines'],['Solage, Auberge Collection','chic Calistoga resort with a great spa'],['Archer Hotel Napa','downtown with a rooftop bar'],['Andaz Napa','walkable downtown boutique'],['Auberge du Soleil','iconic hillside luxury']],
+  airbnb:{text:'A pool-and-vineyard-view estate in Calistoga, St. Helena or Sonoma is the dream — many sleep 8–10. Check permit status; Napa County regulates short-term rentals.', q:'Calistoga--CA'},
+  dateFit:'Labor Day weekend is the move: ~5.5-hr flight plus a 3-hr time change, so the Monday holiday is what keeps this to 1 day off.',
+  note:'Book a driver for winery days. Many tasting rooms are reservation-only and cap groups at 6–8, so book 4–8 weeks out.'
+ },
+ {
+  id:'charleston', name:'Charleston', state:'South Carolina', vibe:'Southern charm, pastel houses & rooftop bars',
+  intro:'Classic, walkable and one of the best food cities in the country. Easy nonstop flight, great value, and endless photo spots.',
+  flight:'Nonstop MCO → Charleston (CHS) on several airlines', fltShort:'Nonstop (~1.5 hrs)',
+  time:'~3 hrs door to door', cost:'$$', weather:'Hot & humid (upper 80s–90s); afternoon storms; hurricane season',
+  scores:{classy:5, wine:3, shop:5, spa:4, dine:5, travel:5},
+  classy:[['Rainbow Row & The Battery','pastel-house photo walk at golden hour'],['Sunset harbor sail','schooner cruises past Fort Sumter'],['Carriage tour of the historic district',''],['Rooftop hopping','The Rooftop at The Vendue and the Citrus Club at The Dewberry']],
+  wine:[['Deep Water Vineyard (Wadmalaw Island)','Charleston’s own winery, a short drive out'],['Firefly Distillery','sweet-tea vodka tastings next door to the vineyard'],['Wine bars on King Street','Stems & Skins in Park Circle is a local favorite']],
+  shop:[['King Street','the South’s best shopping street — boutiques, Upper King design shops'],['Charleston City Market','sweetgrass baskets and local gifts'],['Shem Creek & Mount Pleasant','waterfront boutiques']],
+  spa:[['The Spa at Charleston Place','the city’s classic full-service spa'],['The Sanctuary at Kiawah Island','oceanfront resort spa day trip'],['Hotel Bennett spa','elegant, central and pretty']],
+  dine:[['FIG','James Beard-winning — reservations go fast'],['Chubby Fish','buzzy seafood, beloved by critics'],['Merci','intimate French spot, a 2026 Beard Best New Restaurant finalist'],['Delaney Oyster House','oysters in a pretty historic house'],['Little Palm at The Ryder','retro poolside cocktails']],
+  hotels:[['The Dewberry','mid-century glamour + Citrus Club rooftop'],['Hotel Bennett','grand, overlooking Marion Square'],['Zero George','intimate boutique with a celebrated restaurant'],['The Charleston Place','classic luxury on King Street'],['The Ryder','stylish, poolside, more affordable']],
+  airbnb:{text:'A historic downtown home South of Broad or near Upper King, or a beach house on Sullivan’s Island / Isle of Palms. Downtown rentals require city permits — book licensed listings.', q:'Charleston--SC'},
+  dateFit:'Any weekend works: a ~1.5-hr Friday-morning flight has you at lunch on King Street by noon. Only Friday off.',
+  note:'Best "bang for the buck" — quick flight, great hotels and food. Watch the tropics and pick refundable rates.'
+ },
+ {
+  id:'keys', name:'Florida Keys', state:'Key West & Islamorada', vibe:'Turquoise water, sunset sails & island glam',
+  intro:'Tropical and close to home. Key West brings the sunsets and nightlife; Islamorada is quieter and more resort-luxe. September is low season (and lower prices).',
+  flight:'Nonstop MCO → Key West (EYW) on Breeze a few days a week, or drive ~6.5 hrs', fltShort:'Nonstop (~1.25 hrs)',
+  time:'~3 hrs door to door', cost:'$$$', weather:'Hot (upper 80s–90), humid; peak hurricane season',
+  scores:{classy:4, wine:3, shop:3, spa:4, dine:4, travel:4},
+  classy:[['Private sunset sail','catamaran or schooner with champagne off Mallory Square'],['Boat day & sandbar snorkel','charter a captain for the group'],['Hemingway Home & Museum','plus the famous six-toed cats'],['Little Palm Island lunch','boat-access-only luxury island (reserve ahead)']],
+  wine:[['"Wind & Wine" sunset sail','wine-and-cheese sailing cruises'],['Grand Vin','Duval Street wine bar with a big porch'],['Rum tastings','Key West First Legal Rum Distillery']],
+  shop:[['Duval Street','boutiques, galleries and resortwear'],['Bahama Village','local artisans and colorful shops'],['Kino Sandals','handmade sandals — a cute bridesmaid gift']],
+  spa:[['Spa at Casa Marina (Waldorf Astoria)','oceanfront resort spa in Key West'],['Spa at Cheeca Lodge (Islamorada)','tranquil, upscale resort spa'],['Couples’-style group massages at Ocean Key Resort','right on the harbor']],
+  dine:[['Latitudes on Sunset Key','boat over for a candlelit beachfront dinner'],['Louie’s Backyard','oceanfront deck, a Key West icon'],['Blue Heaven','island-style brunch with roaming roosters'],['Hot Tin Roof at Ocean Key','sunset views and live music'],['Santiago’s Bodega','fun tapas for sharing']],
+  hotels:[['Casa Marina Key West','beachfront Waldorf Astoria resort'],['Sunset Key Cottages','private-island cottages, sleep groups'],['Ocean Key Resort & Spa','at the foot of Duval, on the water'],['The Marker Key West','harbor resort with a pool scene'],['Cheeca Lodge (Islamorada)','luxe and relaxed']],
+  airbnb:{text:'A pastel conch house with a private pool in Old Town Key West, or a waterfront house with a dock in Islamorada. Many Key West rentals require 7–30 night minimums — filter for licensed transient rentals.', q:'Key-West--FL'},
+  dateFit:'Thu→Sun or Fri→Mon. Breeze has flown Orlando–Key West on Thu/Sun and Mon/Fri, which matches either pattern (confirm the 2027 schedule).',
+  note:'Closest to home and the most "beachy." Breeze flights don’t run daily, so build dates around the schedule — or road-trip down the Overseas Highway.'
+ },
+ {
+  id:'boston', name:'Boston', state:'Massachusetts', vibe:'Brownstones, Back Bay chic & harbor sunsets',
+  intro:'A polished city weekend with New England charm. Easy flights, walkable neighborhoods, great shopping, and a quick ferry to the islands if you want a beach day.',
+  flight:'Many nonstops MCO → Boston (BOS)', fltShort:'Nonstop (~2.75 hrs)',
+  time:'~4 hrs door to door', cost:'$$$', weather:'Comfortable upper 70s–80s; crisp in late Sep',
+  scores:{classy:4, wine:3, shop:5, spa:4, dine:5, travel:5},
+  classy:[['Boston Harbor sunset sail','classic schooner cruise with drinks'],['Isabella Stewart Gardner Museum','a Venetian palazzo of art and courtyard gardens'],['Beacon Hill stroll','gaslit Acorn Street photo shoot'],['Day trip to Provincetown or the Harbor Islands','by fast ferry']],
+  wine:[['City Winery Boston','urban winery with tastings & dinner'],['Haley.Henry','tiny, chic South End/Downtown wine bar'],['Contessa rooftop','Italian rooftop with spritzes over Back Bay']],
+  shop:[['Newbury Street','eight blocks of boutiques and flagships'],['Charles Street, Beacon Hill','antiques and jewel-box shops'],['Seaport District','modern boutiques & waterfront']],
+  spa:[['Mandarin Oriental Boston spa','luxury day spa in Back Bay'],['Spa at Four Seasons One Dalton','sleek, high-floor treatments'],['Exhale / boutique spas on Newbury','easier to book for groups']],
+  dine:[['Contessa','rooftop Italian at The Newbury — very bach'],['Yvonne’s','supper-club glam in a former Locke-Ober space'],['Mistral','elegant French-Mediterranean in the South End'],['Neptune Oyster','North End seafood (expect a wait)'],['Ostra','refined Mediterranean seafood']],
+  hotels:[['The Newbury Boston','Public Garden views + Contessa rooftop'],['Four Seasons One Dalton','modern luxury tower'],['The Liberty','former jail turned glam hotel'],['Raffles Boston','sky-lobby glamour in Back Bay'],['The Langham','afternoon tea and grand rooms']],
+  airbnb:{text:'Boston restricts short-term rentals, so 4-bedroom whole homes are scarce. A block of hotel rooms or a pair of suites usually works better.', q:'Boston--MA'},
+  dateFit:'Any weekend: many daily nonstops. Leave Friday morning, fly home Sunday night. Only Friday off.',
+  note:'Pair 2 nights in Boston with 2 nights on the Cape or Nantucket for a New England combo trip.'
+ },
+ {
+  id:'nyc', name:'New York City', state:'New York', vibe:'Big-city glamour, rooftops & Broadway',
+  intro:'For the bride who wants a glamorous city weekend — best restaurants, best shopping, a Broadway show and a dramatic skyline sunset sail.',
+  flight:'Dozens of daily nonstops MCO → JFK, LGA or EWR', fltShort:'Nonstop (~2.75 hrs)',
+  time:'~4 hrs door to door', cost:'$$$$', weather:'Hot & sticky in Aug (mid-80s); beautiful in Sep',
+  scores:{classy:5, wine:4, shop:5, spa:5, dine:5, travel:5},
+  classy:[['Sunset sail past the Statue of Liberty','classic schooner cruises from Chelsea Piers'],['A Broadway show','book group seats early'],['SUMMIT One Vanderbilt','mirrored sky-high views'],['Picnic in Central Park','with a styled setup company']],
+  wine:[['City Winery at Pier 57','tastings and dinner on the Hudson'],['Brooklyn Winery','urban winery in Williamsburg'],['Bemelmans Bar','martinis & live piano at The Carlyle']],
+  shop:[['SoHo','boutiques and flagships on cobblestone streets'],['Fifth Avenue & Madison Avenue','luxury flagships'],['Meatpacking & West Village','designer boutiques and cute cafés']],
+  spa:[['AIRE Ancient Baths (Tribeca)','candlelit thermal baths — perfect for a group'],['Bathhouse Williamsburg','sauna/cold-plunge + massages'],['QC NY on Governors Island','Italian thermal spa with skyline views'],['The Spa at Mandarin Oriental','top-floor luxury']],
+  dine:[['Carbone','the famous spicy rigatoni, very glam'],['The Polo Bar','Ralph Lauren’s clubby classic (tough reservation)'],['Balthazar','iconic SoHo brasserie for brunch'],['COTE','Korean steakhouse — fun for groups'],['Sant Ambroeus','chic Milanese café']],
+  hotels:[['The Whitby','colorful Firmdale glamour near Fifth Ave'],['Crosby Street Hotel','SoHo boutique favorite'],['1 Hotel Brooklyn Bridge','skyline views and calm vibes'],['The Mark','Upper East Side luxury'],['Arlo or Moxy','stylish budget-friendly picks']],
+  airbnb:{text:'NYC’s short-term rental law effectively bans whole-apartment stays under 30 days, so skip Airbnb here. Book connecting rooms or a suite instead.', q:'New-York--NY'},
+  dateFit:'Any weekend with just Friday off. Note: Labor Day weekend overlaps the US Open, so hotels run higher.',
+  note:'Easiest flights of all. Go in early-to-mid September for cooler weather — but book around US Open crowds.'
+ }
+];
+
+
+</script>
+<script>
+// ---------- helpers ----------
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug = s => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,48);
+const gmaps = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+const airbnb = loc => 'https://www.airbnb.com/s/' + encodeURIComponent(loc) + '/homes?adults=8&min_bedrooms=4';
+const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e) { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} };
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('on'),2400); }
+
+const ICONS = {classy:'🥂', wine:'🍷', shop:'🛍️', spa:'🌿', dine:'🍽️', hotel:'🏨', rental:'🏡'};
+const CAT_LABELS = {classy:'Classy experiences', wine:'Wine & sips', shop:'Shopping', spa:'Massage & spa', dine:'Restaurant vibes'};
+const ORDER = ['classy','wine','shop','spa','dine'];
+const DNAME = Object.fromEntries(D.map(d=>[d.id,d.name]));
+const DCOL = {nantucket:['#CFE6F5','#7FB5D9'], capecod:['#E1F0F8','#9CC7E4'], napa:['#E6EEF6','#9FB8D3'], charleston:['#D4EAF7','#86B9DD'], keys:['#CDEFF3','#6FC2D2'], boston:['#DDE7F1','#8EA9C8'], nyc:['#D9E2EC','#7C97B8']};
+
+// ---------- swipe items ----------
+const TABS = {
+  activities:{label:'Activities', title:'Swipe the <em>activities</em>', sub:'Sunset sails, tastings, spa days and more — love it or pass.'},
+  restaurants:{label:'Restaurants', title:'Swipe the <em>restaurants</em>', sub:'Where should the big bachelorette dinner be?'},
+  shopping:{label:'Shopping', title:'Swipe the <em>shopping</em>', sub:'Boutique streets and island shops.'},
+  stays:{label:'Airbnb / Hotels', title:'Swipe the <em>stays</em>', sub:'Hotels and big group rentals for 6–8.'}
+};
+// Official websites for places we're confident about; everything else opens the
+// top search result for "<name> <destination>" (DuckDuckGo's "I'm feeling lucky").
+const WEB = {
+  'Cru':'https://www.crunantucket.com','Straight Wharf Restaurant':'https://www.straightwharfrestaurant.com',
+  'White Elephant':'https://www.whiteelephantnantucket.com','The Wauwinet':'https://www.wauwinet.com','The Nantucket Hotel & Resort':'https://www.thenantuckethotel.com',
+  'Greydon House':'https://www.greydonhouse.com','Cisco Brewers / Nantucket Vineyard / Triple Eight':'https://www.ciscobrewers.com',
+  'Murray’s Toggery Shop':'https://www.nantucketreds.com','Nantucket Looms':'https://www.nantucketlooms.com','Whaling Museum':'https://nha.org',
+  'Chatham Bars Inn':'https://www.chathambarsinn.com','Wequassett Resort and Golf Club':'https://www.wequassett.com','Ocean Edge Resort & Golf Club':'https://www.oceanedge.com',
+  'Truro Vineyards':'https://www.trurovineyardsofcapecod.com','Mac’s Shack, Wellfleet':'https://www.macsseafood.com','Lobster Pot, Provincetown':'https://www.ptownlobsterpot.com',
+  'Domaine Carneros':'https://www.domainecarneros.com','Schramsberg':'https://www.schramsberg.com','Castello di Amorosa':'https://www.castellodiamorosa.com',
+  'Napa Valley Wine Train':'https://www.winetrain.com','Oxbow Public Market':'https://oxbowpublicmarket.com','Bottega':'https://www.botteganapavalley.com',
+  'Mustards Grill':'https://www.mustardsgrill.com','Auberge du Soleil':'https://aubergeresorts.com/aubergedusoleil/','Auberge du Soleil terrace':'https://aubergeresorts.com/aubergedusoleil/',
+  'Auberge du Soleil spa':'https://aubergeresorts.com/aubergedusoleil/','Solage, Auberge Collection':'https://aubergeresorts.com/solage/','Spa Solage (Calistoga)':'https://aubergeresorts.com/solage/',
+  'Carneros Resort and Spa':'https://www.carnerosresort.com','The Spa at Carneros Resort':'https://www.carnerosresort.com','Archer Hotel Napa':'https://archerhotel.com/napa',
+  'FIG':'https://www.eatatfig.com','The Dewberry':'https://www.thedewberrycharleston.com','Hotel Bennett':'https://www.hotelbennett.com','Zero George':'https://www.zerogeorge.com',
+  'The Charleston Place':'https://www.charlestonplace.com','The Spa at Charleston Place':'https://www.charlestonplace.com','Firefly Distillery':'https://www.fireflyspirits.com',
+  'Delaney Oyster House':'https://www.delaneyoysterhouse.com',
+  'Ocean Key Resort & Spa':'https://www.oceankey.com','Louie’s Backyard':'https://www.louiesbackyard.com','Blue Heaven':'https://www.blueheavenkw.com',
+  'Hemingway Home & Museum':'https://www.hemingwayhome.com','Kino Sandals':'https://www.kinosandalfactory.com','Cheeca Lodge (Islamorada)':'https://www.cheeca.com',
+  'Spa at Cheeca Lodge (Islamorada)':'https://www.cheeca.com','Little Palm Island lunch':'https://www.littlepalmisland.com',
+  'Isabella Stewart Gardner Museum':'https://www.gardnermuseum.org','The Newbury Boston':'https://www.thenewburyboston.com','The Liberty':'https://www.libertyhotel.com',
+  'Neptune Oyster':'https://www.neptuneoyster.com','Mistral':'https://www.mistralbistro.com','City Winery Boston':'https://citywinery.com/boston',
+  'Carbone':'https://carbonenewyork.com','Balthazar':'https://www.balthazarny.com','COTE':'https://www.cotekoreansteakhouse.com',
+  'AIRE Ancient Baths (Tribeca)':'https://beaire.com','Bathhouse Williamsburg':'https://www.abathhouse.com','QC NY on Governors Island':'https://www.qcny.com',
+  'SUMMIT One Vanderbilt':'https://summitov.com','City Winery at Pier 57':'https://citywinery.com/new-york-city','Brooklyn Winery':'https://www.bkwinery.com',
+  'The Mark':'https://www.themarkhotel.com','1 Hotel Brooklyn Bridge':'https://www.1hotels.com/brooklyn-bridge'
+};
+const lucky = q => 'https://duckduckgo.com/?q=' + encodeURIComponent('\\ ' + q);
+
+const ITEMS = [];
+D.forEach(d => {
+  const add = (tab, kind, icon, [title, desc], extra={}) => ITEMS.push({id:`${d.id}--${kind}--${slug(title)}`, tab, kind, icon, dest:d.id, title, desc,
+    url: WEB[title] || lucky(`${title} ${d.name} ${d.state}`), official: !!WEB[title], ...extra});
+  d.classy.forEach(x=>add('activities','classy',ICONS.classy,x));
+  d.wine.forEach(x=>add('activities','wine',ICONS.wine,x));
+  d.spa.forEach(x=>add('activities','spa',ICONS.spa,x));
+  d.dine.forEach(x=>add('restaurants','dine',ICONS.dine,x));
+  d.shop.forEach(x=>add('shopping','shop',ICONS.shop,x));
+  d.hotels.forEach(x=>add('stays','hotel',ICONS.hotel,x,{link:gmaps(x[0]+' '+d.name), linkText:'View on map'}));
+  add('stays','rental',ICONS.rental,[`Group rental in ${d.name}`, d.airbnb.text],{url:airbnb(d.airbnb.q), official:true, siteLabel:'Browse Airbnb homes for 8'});
+});
+const ITEM = Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+const KIND_LABEL = {classy:'Classy experience', wine:'Wine & sips', spa:'Massage & spa', dine:'Restaurant', shop:'Shopping', hotel:'Hotel', rental:'Airbnb / rental'};
+const TAB_OF_KIND = {classy:'activities', wine:'activities', spa:'activities', dine:'restaurants', shop:'shopping', hotel:'stays', rental:'stays'};
+
+function roundRobin(arr){
+  const by = {}; arr.forEach(i => (by[i.dest] ||= []).push(i));
+  const lists = D.map(d=>by[d.id]||[]); const out=[]; let k=0;
+  while(out.length < arr.length){ lists.forEach(l=>{ if(l[k]) out.push(l[k]); }); k++; }
+  return out;
+}
+
+// ---------- state ----------
+let votes = lsGet('bvVotes', {});          // itemId -> {v:1|-1, t}
+let me = lsGet('bvMe', null);               // {name, joinedAt} when joined
+const destFilter = {activities:'all', restaurants:'all', shopping:'all', stays:'all'};
+const front = {};                           // tab -> item id to show first (after undo)
+let currentTab = 'overview';
+
+// server
+let cloud = 'loading';                      // loading | on | off
+let members = {}, blocked = {}, decision = null, adminPoll = null;
+const isAdmin = () => !!(me && me.isAdmin);
+async function api(path, opts={}){
+  const r = await fetch(path, {method: opts.method||'GET', credentials:'same-origin', headers: opts.body?{'Content-Type':'application/json'}:{}, body: opts.body?JSON.stringify(opts.body):undefined});
+  let data = {}; try{ data = await r.json(); }catch(e){}
+  if(!r.ok){ const e = new Error(data.error || ('Request failed ('+r.status+')')); e.status = r.status; throw e; }
+  return data;
+}
+
+// ---------- tabs / routing ----------
+const VIEWS = [['overview','Overview'],['activities','Activities'],['restaurants','Restaurants'],['shopping','Shopping'],['stays','Airbnb / Hotels'],['my-picks','My Picks']];
+function renderTabs(){
+  const list = [...VIEWS]; if(itinHasContent()) list.push(['itinerary','🗓 Itinerary']); if(isAdmin()) list.push(['bride','👰 Bride\u2019s Dashboard']);
+  $('#tabs').innerHTML = list.map(([k,l])=>`<button class="tab ${k==='bride'?'bride':''} ${currentTab===k?'on':''}" data-tab="${k}">${l}</button>`).join('');
+  const on = document.querySelector('.tab.on'); if(on){ const tb=$('#tabs'); tb.scrollLeft = on.offsetLeft - tb.clientWidth/2 + on.clientWidth/2; }
+}
+function go(tab, push=true){
+  if(tab==='bride' && !isAdmin()) tab='overview';
+  if(!['overview','activities','restaurants','shopping','stays','my-picks','bride','itinerary'].includes(tab)) tab='overview';
+  currentTab = tab;
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  if(TABS[tab]){ $('#view-swipe').classList.add('on'); renderSwipe(); }
+  else if(tab==='my-picks'){ $('#view-picks').classList.add('on'); renderPicks(); }
+  else if(tab==='bride'){ $('#view-bride').classList.add('on'); renderBride(); }
+  else if(tab==='itinerary'){ $('#view-itinerary').classList.add('on'); renderItinerary(); }
+  else $('#view-overview').classList.add('on');
+  renderTabs();
+  if(push){ try{ history.replaceState(null,'','#'+tab); }catch(e){ location.hash = tab; } window.scrollTo(0,0); }
+}
+window.addEventListener('hashchange', ()=>{ const h=location.hash.slice(1); if(h && h!==currentTab) go(h,false); });
+
+// ---------- account bar ----------
+function renderAcct(){
+  const el = $('#acct');
+  if(me){
+    el.innerHTML = `<span class="who">Hi, ${esc(me.name)}${isAdmin()?' <span class="tag-b">bride</span>':''}</span><div class="avatar" title="${esc(me.name)} (@${esc(me.username)})">${esc(me.name[0]||'?').toUpperCase()}</div><button class="pill" id="logout">Log out</button>`;
+  } else {
+    el.innerHTML = `<span class="who">Swiping as guest</span><button class="pill solid" id="openJoin">Log in / Sign up</button>`;
+  }
+}
+let joinMode = 'signup';
+function setJoinMode(m){
+  joinMode = m;
+  $('#joinTitle').textContent = m==='signup' ? 'Save my picks' : 'Welcome back';
+  $('#joinIntro').textContent = m==='signup'
+    ? 'Optional — create a quick account so your swipes are saved and Bianca can see your favorites. You can keep swiping as a guest without this; guest picks stay on this device only.'
+    : 'Log in to pick up your swipes on any device.';
+  $('#joinNameRow').classList.toggle('hide', m!=='signup');
+  $('#joinGo').textContent = m==='signup' ? 'Create account' : 'Log in';
+  $('#joinSwitch').innerHTML = m==='signup' ? 'Already have an account? <a href="#" data-mode="login">Log in</a>' : 'New here? <a href="#" data-mode="signup">Create an account</a>';
+  $('#joinPass').setAttribute('autocomplete', m==='signup'?'new-password':'current-password');
+  $('#joinErr').textContent = '';
+}
+function openJoin(mode){
+  setJoinMode(mode || joinMode);
+  if(cloud==='off') $('#joinErr').textContent = 'Accounts aren’t available right now — you can keep swiping as a guest.';
+  $('#joinModal').classList.add('on'); setTimeout(()=>($('#joinName').offsetParent?$('#joinName'):$('#joinUser')).focus(),50);
+}
+function mergeVotes(server){
+  Object.entries(server||{}).forEach(([k,x])=>{ if(!votes[k] || (x && x.t > votes[k].t)) votes[k]=x; });
+  lsSet('bvVotes', votes);
+}
+async function doJoin(){
+  const name = $('#joinName').value.trim(), username = $('#joinUser').value.trim(), password = $('#joinPass').value;
+  if(joinMode==='signup' && !name){ $('#joinErr').textContent='Add your first name.'; return; }
+  if(!username || !password){ $('#joinErr').textContent='Add a username and password.'; return; }
+  $('#joinGo').disabled = true;
+  try{
+    const r = await api(joinMode==='signup'?'/api/signup':'/api/login', {method:'POST', body:{name, username, password, votes}});
+    me = r.user; lsSet('bvMe', me); mergeVotes(r.votes); cloud='on';
+    await saveNow();
+    $('#joinModal').classList.remove('on'); $('#joinPass').value='';
+    afterAuth(); toast(joinMode==='signup' ? `Welcome, ${me.name}! Your picks are saved.` : `Welcome back, ${me.name}!`);
+  }catch(e){
+    if(e.status===403 && /removed/i.test(e.message)){ $('#joinModal').classList.remove('on'); $('#lock').classList.add('on'); }
+    $('#joinErr').textContent = e.message || 'Something went wrong — please try again.';
+  }finally{ $('#joinGo').disabled = false; }
+}
+async function logout(){
+  try{ await api('/api/logout',{method:'POST'}); }catch(e){}
+  me = null; lsSet('bvMe', null); votes = {}; lsSet('bvVotes', votes);
+  stopAdminPoll(); members = {}; blocked = {};
+  afterAuth(); toast('Logged out');
+}
+function afterAuth(){
+  renderAcct(); renderTabs(); renderBanner();
+  if(isAdmin()) startAdminPoll(); else if(currentTab==='bride') go('overview');
+  if(TABS[currentTab]) renderSwipe(); else if(currentTab==='my-picks') renderPicks(); else if(currentTab==='bride') renderBride(); else if(currentTab==='itinerary') renderItinerary();
+}
+
+// ---------- saving votes ----------
+let wTimer=null, writing=false, dirty=false;
+function persist(){
+  lsSet('bvVotes', votes);
+  if(me && cloud==='on'){ dirty=true; clearTimeout(wTimer); wTimer=setTimeout(flush, 700); }
+}
+async function saveNow(){ dirty=true; clearTimeout(wTimer); await flush(); }
+async function flush(){
+  if(writing || !dirty || !me) return;
+  writing=true; dirty=false;
+  try{ await api('/api/votes',{method:'PUT', body:{votes}}); }
+  catch(e){
+    if(e.status===401){ me=null; lsSet('bvMe',null); renderAcct(); toast('Please log in again to keep saving picks.'); }
+    else if(e.status===403){ $('#lock').classList.add('on'); }
+    else { dirty=true; setTimeout(flush, 3000); }
+  }
+  writing=false; if(dirty) flush();
+}
+window.addEventListener('pagehide', ()=>{ if(dirty && me){ try{ fetch('/api/votes',{method:'PUT',keepalive:true,credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({votes})}); }catch(e){} } });
+
+// ---------- swipe deck ----------
+function deckFor(tab){
+  const f = destFilter[tab];
+  return roundRobin(ITEMS.filter(i=>i.tab===tab && (f==='all'||i.dest===f)));
+}
+function remaining(tab){
+  let r = deckFor(tab).filter(i=>!votes[i.id]);
+  const fid = front[tab]; const idx = r.findIndex(i=>i.id===fid);
+  if(idx>0){ const [x]=r.splice(idx,1); r.unshift(x); }
+  return r;
+}
+function cardArt(dest){
+  const [a,b] = DCOL[dest] || ['#D6EAF6','#7FB5D9'];
+  return `<svg class="bg" viewBox="0 0 380 190" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="cg-${dest}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
+    <rect width="380" height="190" fill="url(#cg-${dest})"/>
+    <circle cx="300" cy="60" r="30" fill="#fff" opacity=".55"/>
+    <path d="M0 130 C60 110 120 150 190 128 C260 106 320 146 380 126 L380 190 L0 190Z" fill="#fff" opacity=".35"/>
+    <path d="M0 155 C70 140 130 172 200 152 C270 132 320 168 380 150 L380 190 L0 190Z" fill="#fff" opacity=".55"/>
+    <path d="M70 118 l22 -48 l0 48 z M96 118 l18 -36 l0 36 z" fill="#fff" opacity=".8"/><path d="M60 120 h60 l-8 8 h-44 z" fill="#fff" opacity=".85"/>
+  </svg>`;
+}
+function cardHTML(i, cls){
+  return `<div class="card ${cls}" data-id="${i.id}">
+    <div class="stamp like">LOVE</div><div class="stamp nope">PASS</div>
+    <div class="art">${cardArt(i.dest)}<span class="destchip">${esc(DNAME[i.dest])}</span><span class="caticon">${i.icon}</span></div>
+    <div class="body">
+      <div class="kind">${KIND_LABEL[i.kind]}</div>
+      <h3>${esc(i.title)}</h3>
+      <p>${esc(i.desc ? i.desc.charAt(0).toUpperCase()+i.desc.slice(1) : '')}</p>
+      <a class="site" href="${i.url}" target="_blank" rel="noopener">${esc(i.siteLabel || (i.official ? 'Visit website' : 'Find website & menu'))} ↗</a>
+      <div class="foot">${i.link?`<a href="${i.link}" target="_blank" rel="noopener">${esc(i.linkText)} ↗</a> · `:''}${esc(D.find(d=>d.id===i.dest).fltShort)} from Orlando · ${esc(D.find(d=>d.id===i.dest).cost)}</div>
+    </div></div>`;
+}
+function lastVotedIn(tab){
+  const ids = deckFor(tab).map(i=>i.id).filter(id=>votes[id]);
+  ids.sort((a,b)=>votes[b].t-votes[a].t); return ids[0];
+}
+function renderSwipe(){
+  const tab = currentTab, T = TABS[tab];
+  $('#swipe-title').innerHTML = T.title; $('#swipe-sub').textContent = T.sub;
+  $('#destFilter').innerHTML = `<option value="all">All destinations</option>` + D.map(d=>`<option value="${d.id}" ${destFilter[tab]===d.id?'selected':''}>${d.name}</option>`).join('');
+  $('#destFilter').value = destFilter[tab];
+  const note = $('#swipe-cloudnote');
+  if(!me){ note.classList.remove('hide'); note.innerHTML = `You\u2019re swiping as a guest — picks stay on this device. <a href="#" data-join>Sign up or log in</a> to share them with Bianca (optional).`; }
+  else note.classList.add('hide');
+  const all = deckFor(tab), rem = remaining(tab);
+  $('#progress').textContent = `${all.length-rem.length} of ${all.length} swiped`;
+  const deck = $('#deck');
+  if(!rem.length){
+    deck.innerHTML = `<div class="empty"><h3>All swiped! ✨</h3><p>You\u2019ve been through every ${T.label.toLowerCase()} option${destFilter[tab]!=='all'?' for '+DNAME[destFilter[tab]]:''}.</p><button class="pill solid" data-tab="my-picks">See my picks</button></div>`;
+  } else {
+    deck.innerHTML = (rem[1]?cardHTML(rem[1],'under'):'') + cardHTML(rem[0],'top');
+    attachDrag(deck.querySelector('.card.top'));
+  }
+  $('#btn-no').disabled = $('#btn-yes').disabled = !rem.length;
+  $('#btn-back').disabled = !lastVotedIn(tab);
+  renderMiniTally(tab);
+}
+function renderMiniTally(tab){
+  const counts = {}; D.forEach(d=>counts[d.id]=0);
+  ITEMS.filter(i=>i.tab===tab && votes[i.id]?.v===1).forEach(i=>counts[i.dest]++);
+  const max = Math.max(1,...Object.values(counts));
+  const any = Object.values(counts).some(n=>n);
+  $('#mini-tally').innerHTML = `<h6>Your ${TABS[tab].label.toLowerCase()} loves by destination</h6>` +
+    (any ? D.map(d=>`<div class="bar-row"><span class="lbl">${d.name}</span><div class="bar"><i style="width:${counts[d.id]/max*100}%"></i></div><span class="val">${counts[d.id]} ♥</span></div>`).join('')
+         : `<p style="color:var(--muted);font-size:14px">Swipe right on a few to see your favorites add up.</p>`);
+}
+function vote(v){
+  const card = $('#deck .card.top'); if(!card) return;
+  const id = card.dataset.id;
+  card.style.transform = `translateX(${v>0?560:-560}px) rotate(${v>0?24:-24}deg)`; card.style.opacity = '0';
+  card.querySelector(v>0?'.stamp.like':'.stamp.nope').style.opacity = 1;
+  votes[id] = {v, t: Date.now()}; if(front[currentTab]===id) delete front[currentTab];
+  persist();
+  setTimeout(renderSwipe, 260);
+}
+function undo(){
+  const id = lastVotedIn(currentTab); if(!id) return;
+  delete votes[id]; front[currentTab] = id; persist(); renderSwipe();
+  const c = $('#deck .card.top'); if(c){ c.style.transition='none'; c.style.transform='translateY(-30px) scale(.96)'; c.style.opacity='0'; requestAnimationFrame(()=>requestAnimationFrame(()=>{ c.style.transition=''; c.style.transform=''; c.style.opacity=''; })); }
+}
+function attachDrag(card){
+  if(!card) return;
+  let sx=0, sy=0, dx=0, dragging=false;
+  const like = card.querySelector('.stamp.like'), nope = card.querySelector('.stamp.nope');
+  let dy=0, t0=0;
+  card.addEventListener('pointerdown', e=>{ if(e.target.closest('a')) return; dragging=true; sx=e.clientX; sy=e.clientY; dx=0; dy=0; t0=Date.now(); card.classList.add('drag'); card.setPointerCapture(e.pointerId); });
+  card.addEventListener('pointermove', e=>{ if(!dragging) return; dx=e.clientX-sx; dy=e.clientY-sy;
+    card.style.transform=`translate(${dx}px,${dy*.3}px) rotate(${dx/18}deg)`; like.style.opacity=Math.max(0,Math.min(1,dx/110)); nope.style.opacity=Math.max(0,Math.min(1,-dx/110)); });
+  const end = ()=>{ if(!dragging) return; dragging=false; card.classList.remove('drag');
+    if(Math.abs(dx)>110) vote(dx>0?1:-1);
+    else { card.style.transform=''; like.style.opacity=0; nope.style.opacity=0;
+      if(Math.abs(dx)<8 && Math.abs(dy)<8 && Date.now()-t0<500){ const it=ITEM[card.dataset.id]; if(it) window.open(it.url,'_blank','noopener'); } } };
+  card.addEventListener('pointerup', end); card.addEventListener('pointercancel', end);
+}
+document.addEventListener('keydown', e=>{
+  if(!TABS[currentTab] || e.target.matches('input,select,textarea')) return;
+  if(e.key==='ArrowRight'){ e.preventDefault(); vote(1); }
+  else if(e.key==='ArrowLeft'){ e.preventDefault(); vote(-1); }
+  else if(e.key==='Backspace'){ e.preventDefault(); undo(); }
+  else if(e.key==='Enter'){ const c=$('#deck .card.top'); if(c){ const it=ITEM[c.dataset.id]; if(it) window.open(it.url,'_blank','noopener'); } }
+});
+
+// ---------- scoring ----------
+function destStats(v){
+  const s = {}; D.forEach(d=>s[d.id]={likes:0,nopes:0,byTab:{activities:[0,0],restaurants:[0,0],shopping:[0,0],stays:[0,0]}});
+  Object.entries(v||{}).forEach(([id,x])=>{ const it=ITEM[id]; if(!it||!x) return; const st=s[it.dest];
+    if(x.v===1){ st.likes++; st.byTab[it.tab][0]++; } else { st.nopes++; } st.byTab[it.tab][1]++; });
+  return s;
+}
+const rate = s => (s.likes+s.nopes) ? s.likes/(s.likes+s.nopes) : 0;
+function topDest(v){
+  const s = destStats(v); let best=null;
+  D.forEach(d=>{ const x=s[d.id]; if(!x.likes) return; if(!best || x.likes>s[best].likes || (x.likes===s[best].likes && rate(x)>rate(s[best]))) best=d.id; });
+  return best;
+}
+
+// ---------- my picks ----------
+function renderPicks(){
+  const s = destStats(votes), n = Object.keys(votes).filter(k=>ITEM[k]).length;
+  const likes = Object.entries(votes).filter(([k,x])=>ITEM[k]&&x.v===1).map(([k])=>ITEM[k]);
+  const top = topDest(votes);
+  $('#picks-sub').textContent = me ? `Saved to your account, ${me.name} — Bianca can see these.` : 'You\u2019re a guest — these picks are saved on this device only.';
+  const cn = $('#picks-cloudnote');
+  if(!me){ cn.classList.remove('hide'); cn.innerHTML = `Want Bianca to see your favorites? <a href="#" data-join>Sign up or log in</a> — it\u2019s optional.`; } else cn.classList.add('hide');
+  if(!n){ $('#picks').innerHTML = `<div class="panel" style="text-align:center"><h3>No swipes yet</h3><p class="hint">Head to Activities, Restaurants, Shopping or Stays and start swiping.</p><button class="pill solid" data-tab="activities">Start swiping →</button></div>`; return; }
+  const max = Math.max(1,...D.map(d=>s[d.id].likes));
+  const ranked = [...D].sort((a,b)=>s[b.id].likes-s[a.id].likes || rate(s[b.id])-rate(s[a.id]));
+  $('#picks').innerHTML = `
+    <div class="statrow">
+      <div class="stat"><div class="n">${n}</div><div class="l">Swipes</div></div>
+      <div class="stat"><div class="n">${likes.length}</div><div class="l">Loves ♥</div></div>
+      <div class="stat"><div class="n" style="font-size:30px">${top?DNAME[top]:'—'}</div><div class="l">Your top destination</div></div>
+    </div>
+    <div class="panel"><h3>Your destination ranking</h3><p class="hint">Based on how many things you loved in each place.</p>
+      ${ranked.map(d=>`<div class="bar-row"><span class="lbl">${d.name}</span><div class="bar"><i style="width:${s[d.id].likes/max*100}%"></i></div><span class="val">${s[d.id].likes} ♥</span></div>`).join('')}
+    </div>
+    <div class="grid2">${ranked.filter(d=>s[d.id].likes).map(d=>`
+      <div class="panel"><h3>${d.name}</h3><p class="hint">${s[d.id].likes} loved · ${s[d.id].nopes} passed</p>
+        <ul class="picklist">${likes.filter(i=>i.dest===d.id).map(i=>`<li><span>${i.icon} ${esc(i.title)} <small>· ${KIND_LABEL[i.kind]}</small></span><button class="x" data-unlike="${i.id}">remove</button></li>`).join('')}</ul>
+      </div>`).join('')}</div>
+    <div style="text-align:center;margin-top:10px"><button class="pill danger" id="resetPicks">Start over</button></div>`;
+}
+
+// ---------- bride dashboard ----------
+function renderBride(){
+  const el = $('#bride');
+  if(!isAdmin()){ el.innerHTML = `<div class="panel"><h3>Admins only</h3></div>`; return; }
+  const all = Object.entries(members);
+  const active = all.filter(([id])=>!blocked[id]);
+  const removed = Object.entries(blocked);
+
+  // aggregate
+  const agg = {}; D.forEach(d=>agg[d.id]={likes:0,nopes:0,top:0,byTab:{activities:[0,0],restaurants:[0,0],shopping:[0,0],stays:[0,0]}});
+  const itemLikes = {};
+  active.forEach(([id,m])=>{
+    const s = destStats(m.votes); D.forEach(d=>{ agg[d.id].likes+=s[d.id].likes; agg[d.id].nopes+=s[d.id].nopes; Object.keys(s[d.id].byTab).forEach(t=>{ agg[d.id].byTab[t][0]+=s[d.id].byTab[t][0]; agg[d.id].byTab[t][1]+=s[d.id].byTab[t][1]; }); });
+    const t = topDest(m.votes); if(t) agg[t].top++;
+    Object.entries(m.votes||{}).forEach(([k,x])=>{ if(ITEM[k] && x && x.v===1) itemLikes[k]=(itemLikes[k]||0)+1; });
+  });
+  const ranked = [...D].sort((a,b)=>agg[b.id].likes-agg[a.id].likes || rate(agg[b.id])-rate(agg[a.id]));
+  const maxL = Math.max(1,...D.map(d=>agg[d.id].likes));
+  const totalSwipes = active.reduce((n,[,m])=>n+Object.keys(m.votes||{}).length,0);
+  const leader = ranked[0] && agg[ranked[0].id].likes ? ranked[0] : null;
+  const topItems = Object.entries(itemLikes).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  const pct = x => Math.round(x*100)+'%';
+  const heatColor = r => `rgba(111,168,210,${0.08+r*0.8})`;
+
+  const memberRow = ([id,m])=>{
+    const t = topDest(m.votes), s = destStats(m.votes);
+    const likes = Object.values(m.votes||{}).filter(x=>x&&x.v===1).length;
+    const isBride = !!m.isAdmin;
+    const self = me && String(id)===String(me.id);
+    return `<tr>
+      <td><b>${esc(m.name||'Someone')}</b>${isBride?'<span class="tag-b">bride</span>':''}${self?'<span class="tag-b">you</span>':''}<br><small style="color:var(--muted)">@${esc(m.username)}</small></td>
+      <td>${Object.keys(m.votes||{}).length}</td><td>${likes}</td>
+      <td>${t?esc(DNAME[t]):'—'}</td>
+      <td style="white-space:nowrap">
+        ${!self && !isBride ? `<button class="pill danger" data-remove="${id}">Remove</button>`:''}
+      </td></tr>`;
+  };
+
+  el.innerHTML = `
+    ${decision?`<div class="panel" style="background:var(--navy);color:#fff;border:none;text-align:center"><div class="sub">Final decision</div><h3 style="color:#fff;font-size:40px">${esc(DNAME[decision.dest]||decision.dest)} ✨</h3>${decision.dates?`<div style="color:var(--sea);margin-top:4px">${esc(decision.dates)}</div>`:''}<button class="pill" style="margin-top:10px" id="clearDecision">Change my mind</button></div>`:''}
+    <div class="statrow">
+      <div class="stat"><div class="n">${active.length}</div><div class="l">Girls saving picks</div></div>
+      <div class="stat"><div class="n">${totalSwipes}</div><div class="l">Total swipes</div></div>
+      <div class="stat"><div class="n" style="font-size:30px">${leader?leader.name:'—'}</div><div class="l">Group favorite so far</div></div>
+    </div>
+    ${!active.length?`<div class="panel"><h3>No picks yet</h3><p class="hint">Once the girls tap “Save my picks” and start swiping, their choices show up here live. Guests who don\u2019t save aren\u2019t counted.</p></div>`:''}
+    <div class="grid2">
+      <div class="panel"><h3>Destination leaderboard</h3><p class="hint">Total ♥ across everyone, love rate, and how many girls rank it #1.</p>
+        ${ranked.map(d=>`<div class="bar-row"><span class="lbl">${d.name}</span><div class="bar"><i style="width:${agg[d.id].likes/maxL*100}%"></i></div><span class="val">${agg[d.id].likes} ♥</span></div>
+          <div style="font-size:12px;color:var(--muted);margin:-2px 0 6px 142px">${pct(rate(agg[d.id]))} love rate · #1 for ${agg[d.id].top} girl${agg[d.id].top===1?'':'s'}</div>`).join('')}
+      </div>
+      <div class="panel"><h3>Most-loved picks</h3><p class="hint">The specific activities, dinners and stays the group agrees on.</p>
+        ${topItems.length?`<ul class="picklist">${topItems.map(([k,n])=>`<li><span>${ITEM[k].icon} ${esc(ITEM[k].title)} <small>· ${DNAME[ITEM[k].dest]}</small></span><b>${n}/${active.length}</b></li>`).join('')}</ul>`:'<p class="hint">Nothing yet.</p>'}
+      </div>
+    </div>
+    <div class="panel"><h3>Who loves where</h3><p class="hint">Each girl\u2019s love rate per destination (share of swipes there that were ♥).</p>
+      <div class="tablewrap" style="box-shadow:none"><table class="heat"><thead><tr><th>Girl</th>${D.map(d=>`<th>${d.name}</th>`).join('')}</tr></thead><tbody>
+      ${active.map(([id,m])=>{ const s=destStats(m.votes); return `<tr><td><b>${esc(m.name||'Someone')}</b></td>${D.map(d=>{ const x=s[d.id], seen=x.likes+x.nopes; return `<td style="background:${seen?heatColor(rate(x)):'transparent'}">${seen?pct(rate(x)):'·'}</td>`; }).join('')}</tr>`; }).join('') || `<tr><td colspan="8" style="color:var(--muted)">No data yet.</td></tr>`}
+      </tbody></table></div>
+    </div>
+    <div class="panel"><h3>By category</h3><p class="hint">Group love rate for each destination\u2019s activities, restaurants, shopping and stays.</p>
+      <div class="tablewrap" style="box-shadow:none"><table class="heat"><thead><tr><th>Destination</th>${Object.values(TABS).map(t=>`<th>${t.label}</th>`).join('')}</tr></thead><tbody>
+      ${D.map(d=>`<tr><td><b>${d.name}</b></td>${Object.keys(TABS).map(t=>{ const [l,n]=agg[d.id].byTab[t]; return `<td style="background:${n?heatColor(l/n):'transparent'}">${n?pct(l/n):'·'}</td>`; }).join('')}</tr>`).join('')}
+      </tbody></table></div>
+    </div>
+    <div class="panel"><h3>The girls</h3><p class="hint">Remove someone to lock them out of this page and drop their picks from the metrics. You can restore them anytime.</p>
+      <div class="tablewrap" style="box-shadow:none"><table><thead><tr><th>Name</th><th>Swipes</th><th>Loves</th><th>Top pick</th><th></th></tr></thead><tbody>
+        ${active.map(memberRow).join('') || `<tr><td colspan="5" style="color:var(--muted)">Nobody has saved picks yet.</td></tr>`}
+      </tbody></table></div>
+      ${removed.length?`<div class="sub" style="color:var(--deep);margin-top:18px">Removed</div><ul class="picklist">${removed.map(([id,b])=>`<li><span>${esc(b.name||members[id]?.name||'Someone')}</span><button class="pill" data-restore="${id}">Restore access</button></li>`).join('')}</ul>`:''}
+    </div>
+    <div class="panel" id="lastcall"><div class="sub" style="color:var(--tide)">The last call</div><h3>1 · Pick the weekend &amp; destination 💍</h3><p class="hint">Choose the weekend, then tap the destination. Everyone will see it at the top of the page.</p>
+      <div style="margin-bottom:14px"><select id="decideDates">${WEEKENDS.map(w=>`<option value="${esc(w.dates)}" ${decision?.dates===w.dates?'selected':''}>${esc(w.dates)} (${esc(w.off)})</option>`).join('')}</select></div>
+      <div class="choose-grid">${ranked.map((d,i)=>`<button class="choose ${decision?.dest===d.id?'picked':''}" data-decide="${d.id}"><b>${d.name}</b><small>${agg[d.id].likes} ♥ · ${pct(rate(agg[d.id]))}${i===0&&leader?' · group favorite':''}</small></button>`).join('')}</div>
+    </div>
+    ${decision && DNAME[decision.dest] ? builderHTML(itemLikesFor()) : `<div class="panel" style="text-align:center"><h3>2 · Build the itinerary 🗓</h3><p class="hint">Pick a weekend and destination above to unlock the day-by-day itinerary builder.</p></div>`}`;
+}
+
+// ---------- itinerary builder ----------
+const SLOTS = [['breakfast','☕','Breakfast'],['morning','🥂','Morning activity'],['lunch','🥗','Lunch'],['afternoon','🛍️','Afternoon activity'],['drinks','🍸','Drinks & sunset'],['dinner','🍽️','Dinner'],['late','✨','Late night']];
+const SLOT_KINDS = {breakfast:['dine'], morning:['classy','wine','spa','shop'], lunch:['dine'], afternoon:['classy','wine','spa','shop'], drinks:['wine','dine','classy'], dinner:['dine'], late:['wine','dine','classy']};
+const PRESETS = {
+  breakfast:['Breakfast at the house','Coffee & pastry run','Hotel breakfast','Sleep in & skip it 😴'],
+  morning:['Beach or pool morning','Travel day ✈️','Getting ready together','Free time'],
+  lunch:['Picnic / grab-and-go','Lunch at the house','Travel day snacks ✈️'],
+  afternoon:['Pool / beach time','Nap & get ready','Free time','Travel day ✈️'],
+  drinks:['Rosé at the house','Rooftop bar','Sunset toast for the bride 🥂'],
+  dinner:['Private chef at the house','Dinner at the house','Bride’s big dinner 💍'],
+  late:['Games & PJs at the house','Dancing','Bar hop','Early night 😴']
+};
+let itin = null;   // {dest, dates, stay, days:[{label, slots:{slot:'value'}}]}  value = item id or free text
+const itinHasContent = () => !!(itin && decision && itin.dest===decision.dest && (itin.stay || (itin.days||[]).some(d=>Object.values(d.slots||{}).some(Boolean))));
+function weekendDays(dates){
+  const w = WEEKENDS.find(x=>x.dates===dates) || WEEKENDS[0];
+  const out=[]; const [y,m,d] = w.start.split('-').map(Number);
+  for(let i=0;i<w.len;i++){ const dt = new Date(Date.UTC(y,m-1,d+i)); out.push(dt.toLocaleDateString('en-US',{weekday:'long', month:'short', day:'numeric', timeZone:'UTC'})); }
+  return out;
+}
+function syncItinToDecision(){
+  if(!decision || !DNAME[decision.dest]) return false;
+  const labels = weekendDays(decision.dates);
+  if(!itin || itin.dest!==decision.dest){ itin = {dest:decision.dest, dates:decision.dates, stay:'', days:labels.map(l=>({label:l, slots:{}}))}; return true; }
+  if(itin.dates!==decision.dates || itin.days.length!==labels.length){
+    const old = itin.days; itin.dates = decision.dates;
+    itin.days = labels.map((l,i)=>({label:l, slots:(old[i]&&old[i].slots)||{}}));
+    return true;
+  }
+  return false;
+}
+function itemLikesFor(){
+  const c = {}; Object.values(members).filter(m=>!m.blocked).forEach(m=>Object.entries(m.votes||{}).forEach(([k,x])=>{ if(x&&x.v===1) c[k]=(c[k]||0)+1; }));
+  return c;
+}
+function slotDisplay(val){
+  if(!val) return null;
+  const it = ITEM[val];
+  return it ? {text:it.title, icon:it.icon, url:it.url} : {text:val};
+}
+function slotOptions(slot, val, likes, dest){
+  const items = ITEMS.filter(i=>i.dest===dest && SLOT_KINDS[slot].includes(i.kind)).sort((a,b)=>(likes[b.id]||0)-(likes[a.id]||0));
+  const presets = PRESETS[slot] || [];
+  const custom = val && !ITEM[val] && !presets.includes(val);
+  return `<option value="">—</option>
+    <optgroup label="Group favorites in ${esc(DNAME[dest])}">${items.map(i=>`<option value="${i.id}" ${val===i.id?'selected':''}>${esc(i.title)}${likes[i.id]?` · ${likes[i.id]}♥`:''}</option>`).join('')}</optgroup>
+    <optgroup label="Ideas">${presets.map(p=>`<option value="${esc(p)}" ${val===p?'selected':''}>${esc(p)}</option>`).join('')}</optgroup>
+    ${custom?`<option value="${esc(val)}" selected>✏️ ${esc(val)}</option>`:''}
+    <option value="__custom">✏️ Write my own…</option>`;
+}
+function builderHTML(likes){
+  if(syncItinToDecision()) saveItin();
+  const dest = itin.dest;
+  const stays = ITEMS.filter(i=>i.dest===dest && i.tab==='stays').sort((a,b)=>(likes[b.id]||0)-(likes[a.id]||0));
+  const stayCustom = itin.stay && !ITEM[itin.stay];
+  return `<div class="panel builder">
+    <div class="sub" style="color:var(--tide)">The last call</div>
+    <h3>2 · Build the itinerary 🗓</h3>
+    <p class="hint">${esc(DNAME[dest])} · ${esc(itin.dates)}. Fill each box from the group’s favorites (♥ = how many girls loved it), an idea, or your own text. Changes save automatically and show up in everyone’s Itinerary tab.</p>
+    <div class="stay-row"><b>🏡 Where we’re staying</b>
+      <select data-stay>${`<option value="">—</option>`+stays.map(i=>`<option value="${i.id}" ${itin.stay===i.id?'selected':''}>${esc(i.title)}${likes[i.id]?` · ${likes[i.id]}♥`:''}</option>`).join('')+(stayCustom?`<option value="${esc(itin.stay)}" selected>✏️ ${esc(itin.stay)}</option>`:'')+`<option value="__custom">✏️ Write my own…</option>`}</select></div>
+    <div class="itin-grid" style="--days:${itin.days.length}">
+      <div class="itin-corner"></div>
+      ${itin.days.map((d,di)=>`<div class="itin-day">Day ${di+1}<span>${esc(d.label)}</span></div>`).join('')}
+      ${SLOTS.map(([s,ic,label])=>`<div class="itin-slot">${ic} ${label}</div>${itin.days.map((d,di)=>`<div class="itin-cell ${d.slots[s]?'filled':''}"><select data-cell="${di}|${s}">${slotOptions(s, d.slots[s]||'', likes, dest)}</select></div>`).join('')}`).join('')}
+    </div>
+    <div style="display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap">
+      <span class="hint" id="itinStatus" style="margin:0"></span>
+      <div style="display:flex;gap:10px"><button class="pill" data-tab="itinerary">Preview itinerary</button><button class="pill danger" id="itinClear">Clear all boxes</button></div>
+    </div>
+  </div>`;
+}
+let itinTimer=null;
+function saveItin(){
+  clearTimeout(itinTimer);
+  const st = $('#itinStatus'); if(st) st.textContent = 'Saving…';
+  itinTimer = setTimeout(async ()=>{
+    try{ await api('/api/admin/itinerary',{method:'POST', body:{itinerary:itin}}); const s=$('#itinStatus'); if(s) s.textContent='Saved ✓'; renderTabs(); }
+    catch(e){ const s=$('#itinStatus'); if(s) s.textContent = 'Couldn’t save: '+(e.message||'try again'); }
+  }, 500);
+}
+function askCustom(sel, apply){
+  const box = document.createElement('div'); box.className='custom-edit';
+  box.innerHTML = `<input maxlength="120" placeholder="Type your plan…"><button class="pill solid">Add</button>`;
+  sel.replaceWith(box); const inp = box.querySelector('input'); inp.focus();
+  const done = ()=>{ const v = inp.value.trim(); apply(v); renderBride(); };
+  box.querySelector('button').addEventListener('click', done);
+  inp.addEventListener('keydown', e=>{ if(e.key==='Enter') done(); if(e.key==='Escape') renderBride(); });
+}
+document.addEventListener('change', e=>{
+  const c = e.target.closest('[data-cell]');
+  if(c && itin){ const [di, s] = c.dataset.cell.split('|');
+    const apply = v => { if(v) itin.days[+di].slots[s]=v; else delete itin.days[+di].slots[s]; saveItin(); };
+    if(c.value==='__custom') return askCustom(c, apply);
+    apply(c.value); c.parentElement.classList.toggle('filled', !!c.value); return; }
+  const st = e.target.closest('[data-stay]');
+  if(st && itin){ const apply = v => { itin.stay = v; saveItin(); };
+    if(st.value==='__custom') return askCustom(st, apply);
+    apply(st.value); }
+});
+function renderItinerary(){
+  const el = $('#itin');
+  if(!itinHasContent()){ el.innerHTML = `<div class="panel" style="text-align:center"><h3>Coming soon ✨</h3><p class="hint">Bianca hasn’t built the itinerary yet. Check back soon!</p></div>`; return; }
+  const stay = slotDisplay(itin.stay);
+  $('#itin-sub').textContent = `${DNAME[itin.dest]} · ${itin.dates}`;
+  el.innerHTML = `${stay?`<div class="panel stay-card"><div class="sub">Home base</div><h3>${stay.url?`<a href="${stay.url}" target="_blank" rel="noopener">${esc(stay.text)} ↗</a>`:esc(stay.text)}</h3></div>`:''}
+    <div class="itin-days">${itin.days.map((d,di)=>`<div class="panel day-card"><div class="sub" style="color:var(--tide)">Day ${di+1}</div><h3>${esc(d.label)}</h3>
+      <ul class="day-list">${SLOTS.filter(([s])=>d.slots[s]).map(([s,ic,label])=>{ const x=slotDisplay(d.slots[s]); return `<li><span class="when">${ic} ${label}</span><span class="what">${x.url?`<a href="${x.url}" target="_blank" rel="noopener">${esc(x.text)}</a>`:esc(x.text)}</span></li>`; }).join('') || '<li><span class="what" style="color:var(--muted)">Free day — details coming</span></li>'}</ul></div>`).join('')}</div>`;
+}
+
+// ---------- decision banner ----------
+function renderBanner(){
+  $('#banner').innerHTML = decision && DNAME[decision.dest] ? `<div class="banner">✨ It\u2019s official — Bianca\u2019s bachelorette is headed to <b>${esc(DNAME[decision.dest])}</b>${decision.dates?` · ${esc(decision.dates)}`:''} ✨</div>` : '';
+}
+
+// ---------- trip dates (Aug/Sep 2027, max 1 weekday off) ----------
+const WEEKENDS = [
+  {id:'labor-day', label:'Labor Day weekend', dates:'Fri Sep 3 – Mon Sep 6, 2027', start:'2027-09-03', len:4, off:'1 day off (Fri)', nights:3, star:true,
+   note:'Labor Day (Mon Sep 6) is a holiday for work and school, so you get 4 days for 1. The best option for Napa and Nantucket. It’s also the busiest, priciest weekend, so book early.'},
+  {id:'labor-day-sat', label:'Labor Day, no days off', dates:'Sat Sep 4 – Mon Sep 6, 2027', start:'2027-09-04', len:3, off:'0 days off', nights:2,
+   note:'Fly out Saturday morning, home Monday evening. Works best for short flights: Charleston, the Keys, Boston, NYC.'},
+  ...[['Aug 6 – Aug 8','Aug 5','2027-08-06'],['Aug 13 – Aug 15','Aug 12','2027-08-13'],['Aug 20 – Aug 22','Aug 19','2027-08-20'],['Aug 27 – Aug 29','Aug 26','2027-08-27'],
+      ['Sep 10 – Sep 12','Sep 9','2027-09-10'],['Sep 17 – Sep 19','Sep 16','2027-09-17'],['Sep 24 – Sep 26','Sep 23','2027-09-24']]
+     .map(([w,thu,start])=>({id:'wk-'+slug(w), label:'Fri–Sun weekend', dates:`Fri ${w}, 2027`, start, len:3, off:'1 day off (Fri)', nights:2,
+        note:`Fly out Friday morning, home Sunday night. Or leave Thursday evening (${thu}) after work for an extra night, still just Friday off.`}))
+];
+function renderDates(){
+  $('#dates').innerHTML = WEEKENDS.map(w=>`<div class="wk ${w.star?'star':''}">
+    ${w.star?'<span class="tag-b">top pick</span>':''}
+    <div class="wk-l">${esc(w.label)}</div><div class="wk-d">${esc(w.dates)}</div>
+    <div class="wk-off">${esc(w.off)} · ${w.nights} nights</div><p>${esc(w.note)}</p></div>`).join('');
+  $('#datefit').innerHTML = D.map(d=>`<div class="bar-row" style="grid-template-columns:140px 1fr;align-items:start"><span class="lbl">${d.name}</span><span style="color:var(--muted);font-size:14px">${esc(d.dateFit)}</span></div>`).join('');
+}
+
+// ---------- overview (static guide) ----------
+const total = d => Object.values(d.scores).reduce((a,b)=>a+b,0);
+const dots = n => '<span class="dots">' + [1,2,3,4,5].map(i=>`<i class="${i<=n?'f':''}"></i>`).join('') + '</span>';
+function renderQuick(){
+  $('#quick').innerHTML = D.map(d => `
+    <div class="qcard" data-goto="${d.id}">
+      <h3>${d.name}</h3><div class="tag">${d.vibe}</div>
+      <div class="qrow"><span>Flight</span><span>${d.fltShort}</span></div>
+      <div class="qrow"><span>Door to door</span><span>${d.time.replace(' door to door','')}</span></div>
+      <div class="qrow"><span>Cost</span><span>${d.cost}</span></div>
+      <div class="qrow"><span>Score</span><span>${total(d)} / 30</span></div>
+    </div>`).join('');
+}
+let sortKey='total', sortDir=-1;
+function renderTable(){
+  const cols = [['name','Destination'],['classy','Classy'],['wine','Wine'],['shop','Shopping'],['spa','Spa'],['dine','Dining'],['travel','Getting there'],['cost','Cost'],['total','Total']];
+  const val = (d,k) => k==='name'?d.name : k==='total'?total(d) : k==='cost'?d.cost.length : d.scores[k];
+  const rows = [...D].sort((a,b)=>{const x=val(a,sortKey), y=val(b,sortKey); return (x>y?1:x<y?-1:0)*sortDir;});
+  $('#tbl').innerHTML = '<thead><tr>' + cols.map(([k,l])=>`<th><button data-sort="${k}">${l}${sortKey===k?(sortDir<0?' ↓':' ↑'):''}</button></th>`).join('') + '</tr></thead><tbody>' +
+    rows.map(d=>`<tr><td class="dest">${d.name}</td>${['classy','wine','shop','spa','dine','travel'].map(k=>`<td>${dots(d.scores[k])}</td>`).join('')}<td>${d.cost}</td><td class="total">${total(d)}</td></tr>`).join('') + '</tbody>';
+}
+const li = arr => arr.map(([a,b])=>`<li><strong>${a}</strong>${b?` <span>— ${b}</span>`:''}</li>`).join('');
+function renderDests(){
+  $('#dests').innerHTML = D.map((d,i)=>`
+    <div class="dest-sec" id="g-${d.id}"><div class="wrap">
+      <div class="dhead"><div><div class="num">No. ${String(i+1).padStart(2,'0')} · ${d.state}</div><h2>${d.name}</h2><div class="vibe">${d.vibe}</div><p>${d.intro}</p></div>
+        <div class="facts"><div><b>Flights</b><span>${d.flight}</span></div><div><b>Travel time</b><span>${d.time}</span></div><div><b>Days off</b><span>${d.dateFit}</span></div><div><b>Aug / Sep</b><span>${d.weather}</span></div><div><b>Cost</b><span>${d.cost}</span></div></div></div>
+      <div class="cats">
+        ${ORDER.map(k=>`<div class="cat" data-cat="${k}"><h4><span class="bub">${ICONS[k]}</span>${CAT_LABELS[k]}</h4><ul>${li(d[k])}</ul></div>`).join('')}
+        <div class="cat stay" data-cat="stay"><h4><span class="bub">🏡</span>Where to stay</h4><div class="staygrid">
+          <div><div class="sub">Hotels</div><ul>${d.hotels.map(([a,b])=>`<li><strong><a href="${gmaps(a+' '+d.name)}" target="_blank" rel="noopener">${a}</a></strong> <span>— ${b}</span></li>`).join('')}</ul></div>
+          <div><div class="sub">Airbnb / rentals</div><p style="color:#C8DDEC;font-size:14.5px">${d.airbnb.text}</p><a class="btn" href="${airbnb(d.airbnb.q)}" target="_blank" rel="noopener">Browse homes for 8 →</a></div>
+        </div></div>
+      </div>
+      <div class="note"><strong>Planner\u2019s note:</strong> ${d.note}</div>
+    </div></div>`).join('');
+}
+function renderFilters(){
+  const opts = [['all','Everything'],...ORDER.map(k=>[k,ICONS[k]+' '+CAT_LABELS[k].split(' ')[0]]),['stay','🏡 Stays']];
+  $('#filters').innerHTML = opts.map(([k,l],i)=>`<button class="fbtn ${i===0?'on':''}" data-f="${k}">${l}</button>`).join('');
+}
+
+// ---------- clicks ----------
+const armed = new Set();
+document.addEventListener('click', async e=>{
+  const t = e.target.closest('[data-tab]'); if(t){ e.preventDefault(); go(t.dataset.tab); return; }
+  if(e.target.closest('#openJoin') || e.target.closest('[data-join]')){ e.preventDefault(); openJoin(); return; }
+  const g = e.target.closest('[data-goto]'); if(g){ document.getElementById('g-'+g.dataset.goto).scrollIntoView({behavior:'smooth'}); return; }
+  const sc = e.target.closest('[data-scroll]'); if(sc){ document.getElementById(sc.dataset.scroll).scrollIntoView({behavior:'smooth'}); return; }
+  const s = e.target.closest('[data-sort]'); if(s){ const k=s.dataset.sort; if(sortKey===k) sortDir*=-1; else {sortKey=k; sortDir=k==='name'||k==='cost'?1:-1;} renderTable(); return; }
+  const f = e.target.closest('[data-f]'); if(f){ document.querySelectorAll('.fbtn').forEach(b=>b.classList.toggle('on',b===f)); const k=f.dataset.f; document.querySelectorAll('.cat').forEach(c=>c.classList.toggle('hide',k!=='all'&&c.dataset.cat!==k)); return; }
+  const un = e.target.closest('[data-unlike]'); if(un){ delete votes[un.dataset.unlike]; persist(); renderPicks(); return; }
+  if(e.target.closest('#resetPicks')){ const b=e.target.closest('#resetPicks'); if(!armed.has('reset')){ armed.add('reset'); b.textContent='Tap again to clear all picks'; b.classList.add('arm'); setTimeout(()=>{armed.delete('reset'); if(b.isConnected){b.textContent='Start over'; b.classList.remove('arm');}},3500); return; } armed.delete('reset'); votes={}; persist(); renderPicks(); toast('Picks cleared'); return; }
+  if(e.target.closest('#logout')){ logout(); return; }
+  const md = e.target.closest('[data-mode]'); if(md){ e.preventDefault(); setJoinMode(md.dataset.mode); return; }
+  const rm = e.target.closest('[data-remove]');
+  if(rm){ const id=rm.dataset.remove; if(!armed.has(id)){ armed.add(id); rm.textContent='Confirm remove?'; rm.classList.add('arm'); setTimeout(()=>{armed.delete(id); if(rm.isConnected){rm.textContent='Remove'; rm.classList.remove('arm');}},3500); return; }
+    armed.delete(id); rm.disabled=true;
+    try{ await api('/api/admin/block',{method:'POST', body:{id:Number(id), blocked:true}}); toast(`${members[id]?.name||'They'} can no longer access the page`); await loadMembers(); }catch(err){ toast(err.message||'Could not remove'); rm.disabled=false; }
+    return; }
+  const rs = e.target.closest('[data-restore]'); if(rs){ rs.disabled=true; try{ await api('/api/admin/block',{method:'POST', body:{id:Number(rs.dataset.restore), blocked:false}}); toast('Access restored'); await loadMembers(); }catch(err){ toast(err.message||'Could not restore'); rs.disabled=false; } return; }
+  const dc = e.target.closest('[data-decide]'); if(dc){ try{ const dates = $('#decideDates')?.value || ''; await api('/api/admin/decision',{method:'POST', body:{dest:dc.dataset.decide, dates}}); decision={dest:dc.dataset.decide, dates}; renderBanner(); renderBride(); toast(`It’s ${DNAME[dc.dataset.decide]}! 🎉`); }catch(err){ toast(err.message||'Could not save the decision'); } return; }
+  if(e.target.closest('#itinClear') && itin){ const b=e.target.closest('#itinClear'); if(!armed.has('itin')){ armed.add('itin'); b.textContent='Tap again to clear'; b.classList.add('arm'); setTimeout(()=>{armed.delete('itin'); if(b.isConnected){b.textContent='Clear all boxes'; b.classList.remove('arm');}},3500); return; }
+    armed.delete('itin'); itin.stay=''; itin.days.forEach(d=>d.slots={}); saveItin(); renderBride(); return; }
+  if(e.target.closest('#clearDecision')){ try{ await api('/api/admin/decision',{method:'POST', body:{dest:null}}); decision=null; renderBanner(); renderBride(); }catch(err){} return; }
+});
+$('#btn-yes').addEventListener('click', ()=>vote(1));
+$('#btn-no').addEventListener('click', ()=>vote(-1));
+$('#btn-back').addEventListener('click', undo);
+$('#destFilter').addEventListener('change', e=>{ destFilter[currentTab]=e.target.value; renderSwipe(); });
+$('#joinCancel').addEventListener('click', ()=>$('#joinModal').classList.remove('on'));
+$('#joinPass').addEventListener('keydown', e=>{ if(e.key==='Enter') doJoin(); });
+$('#joinUser').addEventListener('keydown', e=>{ if(e.key==='Enter') $('#joinPass').focus(); });
+$('#joinGo').addEventListener('click', doJoin);
+$('#joinName').addEventListener('keydown', e=>{ if(e.key==='Enter') doJoin(); });
+$('#joinModal').addEventListener('click', e=>{ if(e.target.id==='joinModal') $('#joinModal').classList.remove('on'); });
+
+// ---------- server wiring ----------
+async function loadMembers(){
+  if(!isAdmin()) return;
+  try{
+    const r = await api('/api/admin/members');
+    members = {}; blocked = {};
+    r.members.forEach(m=>{ members[m.id]=m; if(m.blocked) blocked[m.id]={name:m.name}; });
+    const busy = document.activeElement && document.activeElement.closest && document.activeElement.closest('#view-bride select, #view-bride input');
+    if(currentTab==='bride' && !busy) renderBride();
+  }catch(e){ if(e.status===403 || e.status===401){ stopAdminPoll(); } }
+}
+function startAdminPoll(){ if(adminPoll) return; loadMembers(); adminPoll = setInterval(()=>{ if(currentTab==='bride' && !document.hidden) loadMembers(); }, 15000); }
+function stopAdminPoll(){ clearInterval(adminPoll); adminPoll=null; }
+async function initCloud(){
+  try{
+    const r = await api('/api/me');
+    cloud = 'on'; decision = r.decision || null; itin = r.itinerary || null;
+    if(r.blocked){ $('#lock').classList.add('on'); me=null; lsSet('bvMe',null); }
+    else if(r.user){ me = r.user; lsSet('bvMe', me); mergeVotes(r.votes); if(JSON.stringify(r.votes||{}) !== JSON.stringify(votes)) persist(); }
+    else { me = null; lsSet('bvMe', null); }
+  }catch(e){ cloud = 'off'; }
+  afterAuth();
+}
+setInterval(async ()=>{ if(cloud!=='on' || document.hidden) return; try{ const r = await api('/api/me'); decision = r.decision||null; if(!isAdmin()) itin = r.itinerary||null; renderBanner(); renderTabs(); if(currentTab==='itinerary') renderItinerary(); if(r.blocked) $('#lock').classList.add('on'); }catch(e){} }, 60000);
+
+// ---------- boot ----------
+renderQuick(); renderTable(); renderFilters(); renderDests(); renderDates(); renderAcct(); renderBanner();
+me = null;
+go((location.hash||'#overview').slice(1), false);
+initCloud();
+
+</script>
+</body>
+</html>
